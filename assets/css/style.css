@@ -478,6 +478,9 @@ main { flex: 1; }
 .area-link { margin-top: 1.4rem; color: var(--area); }
 
 .section-paths { padding-top: 5.5rem; }
+.section-edition { padding-block: 5.5rem; border-bottom: 1px solid var(--line); background: linear-gradient(180deg, rgba(113, 240, 194, 0.035), transparent); }
+.section-edition .path-card { min-height: 270px; }
+.edition-briefing-link { margin: 1.25rem 0 0; }
 .path-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; }
 .path-card { display: flex; flex-direction: column; min-height: 300px; padding: 1.5rem; border: 1px solid var(--line); background: rgba(14, 19, 28, 0.52); text-decoration: none; }
 .path-card:hover { border-color: var(--line-strong); background: var(--surface); }

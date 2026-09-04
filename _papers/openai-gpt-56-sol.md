@@ -5,8 +5,8 @@ date: 2026-06-26
 track: technical
 area: frontier-models
 kind: model-release
-featured: true
-status: model preview
+featured: false
+status: historical model release
 open_question: "How much of Sol's reported long-horizon improvement comes from base-model capability versus extra reasoning compute and subagent orchestration?"
 authors:
   - OpenAI
@@ -41,3 +41,8 @@ ingredients that make AI R&D automation compound.
 
 Source trail: OpenAI also announced the preview on
 [X](https://x.com/OpenAI/status/2070555272230384038).
+
+_Editorial update, 3 September 2026:_ GPT-5.6 remains an important transition
+in the site's chronology, but it is no longer the frontier reference point.
+See [GPT-6 Astra]({{ '/library/openai-gpt-6-astra/' | relative_url }}) for the
+current signal.

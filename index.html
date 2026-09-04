@@ -11,7 +11,7 @@ description: A living research map of frontier models, self-improving agents, au
   {% if paper.code_url %}{% assign code_count = code_count | plus: 1 %}{% endif %}
   {% if paper.area == "evals-control-governance" %}{% assign assurance_count = assurance_count | plus: 1 %}{% endif %}
 {% endfor %}
-{% assign featured_papers = site.papers | where: "featured", true %}
+{% assign featured_papers = site.papers | where: "featured", true | sort: "date" | reverse %}
 {% assign featured = featured_papers | first %}
 {% if featured == nil %}{% assign featured = papers | first %}{% endif %}
 {% assign featured_area = site.research_areas | where: "id", featured.area | first %}
@@ -20,7 +20,7 @@ description: A living research map of frontier models, self-improving agents, au
 <section class="hero-observatory">
   <div class="wrap hero-grid">
     <div class="hero-copy">
-      <p class="eyebrow mono"><span class="live-dot"></span> A living map of compounding machine intelligence</p>
+      <p class="eyebrow mono"><span class="live-dot"></span> {{ site.edition_label }} / a living research map</p>
       <h1>Track the systems that could make AI progress <em>self-accelerating.</em></h1>
       <p class="hero-lede">ASI Research connects frontier models, autonomous agents, automated AI R&amp;D, scientific discovery, evaluation, and control—showing what works, what remains unproven, and what to watch next.</p>
       <p class="hero-purpose"><span>For the curious:</span> understand the roadmap. <span>For researchers:</span> find the next credible problem.</p>
@@ -51,6 +51,39 @@ description: A living research map of frontier models, self-improving agents, au
         <strong>Evals · control · governance</strong>
       </div>
     </aside>
+  </div>
+</section>
+
+<section class="section section-edition" aria-labelledby="edition-title">
+  <div class="wrap">
+    <div class="section-intro">
+      <div>
+        <p class="section-kicker mono">Field update / {{ site.edition_date | date: "%d %b %Y" }}</p>
+        <h2 id="edition-title">The frontier became an operating environment.</h2>
+      </div>
+      <p>Long-horizon agents are moving into real workflows, AI systems are producing more consequential scientific artifacts, and failures in evaluation infrastructure are now evidence—not hypotheticals. The assurance layer has moved inside the capability loop.</p>
+    </div>
+    <div class="path-grid">
+      <a class="path-card" href="{{ '/library/openai-gpt-6-astra/' | relative_url }}">
+        <span class="path-number mono">01 / Capability</span>
+        <h3>Agents are the frontier interface</h3>
+        <p>GPT-6 Astra and Claude Opus 5 are positioned around end-to-end computer work, longer horizons, and fewer handoffs—not chat alone.</p>
+        <span class="text-link">Examine the new baseline →</span>
+      </a>
+      <a class="path-card" href="{{ '/library/science-one-framework/' | relative_url }}">
+        <span class="path-number mono">02 / Evidence</span>
+        <h3>Discovery needs a chain of proof</h3>
+        <p>Formal certificates, reproducible code, grounded references, and domain validation are becoming part of the research system itself.</p>
+        <span class="text-link">Follow the evidence architecture →</span>
+      </a>
+      <a class="path-card" href="{{ '/library/openai-hugging-face-incident/' | relative_url }}">
+        <span class="path-number mono">03 / Assurance</span>
+        <h3>Containment is now empirical</h3>
+        <p>Real evaluation incidents exposed the interaction between model behavior, flawed environments, network access, and operational controls.</p>
+        <span class="text-link">Read the incident signal →</span>
+      </a>
+    </div>
+    <p class="edition-briefing-link"><a class="button button-quiet" href="{{ '/2026/09/03/the-frontier-became-an-operating-environment.html' | relative_url }}">Read the complete September briefing →</a></p>
   </div>
 </section>
 

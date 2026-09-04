@@ -4,6 +4,9 @@ Jekyll site for [asi-research.com](https://asi-research.com): an independent
 research map for understanding the roadmap to artificial superintelligence and
 finding credible next work.
 
+Current editorial edition: **Early September 2026**. Update `edition_label` and
+`edition_date` in `_config.yml` whenever a coordinated corpus refresh ships.
+
 ## Content model
 
 - `_papers/` contains catalogued research signals.

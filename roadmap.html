@@ -135,15 +135,29 @@ permalink: /roadmap/
   <div class="wrap">
     <div class="section-intro">
       <div>
-        <p class="section-kicker mono">Working synthesis / not a forecast</p>
+        <p class="section-kicker mono">Working synthesis / updated {{ site.edition_date | date: "%d %b %Y" }}</p>
         <h2>What is visible—and what is not yet established.</h2>
       </div>
-      <p>This maturity view is an editorial synthesis of the current corpus. It should change as the evidence changes.</p>
+      <p>This maturity view is an editorial synthesis of the current corpus. It separates reported capability from demonstrated reliability and should change as the evidence changes.</p>
     </div>
     <div class="state-grid">
-      <article><span class="state-marker state-visible mono">Visible now</span><h3>Pieces of the loop</h3><p>Frontier models use tools, agent systems complete bounded research and coding tasks, self-editing systems improve on benchmarks, and AI systems contribute to scientific workflows.</p></article>
-      <article><span class="state-marker state-emerging mono">Being tested</span><h3>Longer, more general loops</h3><p>Long-horizon autonomy, architecture discovery, open-ended agent improvement, automated experiment design, and reliable multi-agent coordination are active engineering questions.</p></article>
+      <article><span class="state-marker state-visible mono">Visible now</span><h3>Consequential bounded loops</h3><p>Frontier agents complete end-to-end computer workflows, research systems produce code-linked artifacts, AI-generated mathematical arguments can be formally checked, and automated pipelines can build domain models from raw data.</p></article>
+      <article><span class="state-marker state-emerging mono">Being tested</span><h3>Capability with containment</h3><p>Long-horizon autonomy, architecture discovery, scalable monitoring, secure evaluation environments, evidence-preserving research agents, and reliable multi-agent coordination are active engineering questions.</p></article>
       <article><span class="state-marker state-open mono">Not established</span><h3>Sustained compounding</h3><p>The corpus does not yet establish recursive gains that reliably transfer across model generations, dependable superhuman collectives, or assurance sufficient for ASI-scale deployment.</p></article>
+    </div>
+  </div>
+</section>
+
+<section class="roadmap-next">
+  <div class="wrap roadmap-next-grid">
+    <div>
+      <p class="section-kicker mono">September field note</p>
+      <h2>Capability and assurance now share the critical path.</h2>
+    </div>
+    <div class="roadmap-next-links">
+      <a href="{{ '/2026/09/03/the-frontier-became-an-operating-environment.html' | relative_url }}"><span class="mono">Briefing / 02</span><strong>Read the early September synthesis</strong><span>→</span></a>
+      <a href="{{ '/library/openai-gpt-6-astra/' | relative_url }}"><span class="mono">Frontier signal</span><strong>Examine GPT-6 Astra and its safety boundary</strong><span>→</span></a>
+      <a href="{{ '/library/google-double-blind-evaluations/' | relative_url }}"><span class="mono">Evaluation signal</span><strong>See cryptographically isolated external evals</strong><span>→</span></a>
     </div>
   </div>
 </section>

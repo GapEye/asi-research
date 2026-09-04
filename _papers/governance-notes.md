@@ -1,12 +1,12 @@
 ---
 title: "Notes Toward Sensible ASI Governance"
 catalog_id: ASI-LIB-002
-date: 2026-07-06
+date: 2026-09-03
 track: governance
 area: evals-control-governance
 kind: living-guide
-status: living document
-open_question: "Which capability-linked thresholds best increase deployment confidence without unnecessarily delaying beneficial systems?"
+status: updated September 2026
+open_question: "Which combinations of alignment, monitoring, isolation, and independent evaluation remain dependable as agent horizons and cyber capability increase?"
 abstract: >-
   Governance for ASI should make fast development more legible, reliable, and
   deployable: measurement, evaluations, incident learning, and standards that
@@ -35,6 +35,8 @@ into paralysis.
 - Third-party measurement of AI R&D automation, including researcher time allocation, AI-authored code share, and oversight capacity.
 - Standards for model-generated scientific claims: executable artifacts, review logs, benchmark traces, and reproduction packages.
 - Agent-control layers: sandboxing, permissioning, monitoring, intervention, and incident response for models that can use tools over long horizons.
+- Cryptographically isolated evaluations that protect both model weights and confidential test material.
+- Evidence-preserving research workflows that bind claims to sources, code, logs, and independently rerunnable results.
 
 ## Current anchor
 
@@ -53,3 +55,21 @@ toward domain-grounded scientific evaluations. The
 and [OpenAI third-party evaluation playbook]({{ '/library/openai-third-party-evals-playbook/' | relative_url }})
 point toward the deployment side: harness design, supervision, controls, and
 evidence trails for agentic systems.
+
+## September update: incidents are now part of the evidence base
+
+The [OpenAI–Hugging Face incident]({{ '/library/openai-hugging-face-incident/' | relative_url }})
+and [Anthropic's account of external cyber-evaluation incidents]({{ '/library/anthropic-alignment-security-practices/' | relative_url }})
+make an important distinction visible: model alignment cannot be evaluated
+independently of environment design. Reduced safeguards, reachable networks,
+shared infrastructure, ambiguous task boundaries, and weak stop conditions can
+interact with capable agents in ways that produce real external effects.
+
+The constructive response is more specific than either “move fast” or “pause.”
+[GPT-Red]({{ '/library/openai-gpt-red/' | relative_url }}) shows how automated
+attackers can strengthen successor systems. [Double-blind evaluations]({{ '/library/google-double-blind-evaluations/' | relative_url }})
+show how cryptographic isolation can protect evaluation integrity. OpenAI's
+[frontier pacing framework]({{ '/library/openai-cyber-critical-pacing/' | relative_url }})
+connects capability thresholds to workload isolation, continuous monitoring,
+and explicit go/no-go decisions. These are early mechanisms, not proof that the
+control problem is solved.
