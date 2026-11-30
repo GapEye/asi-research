@@ -5,8 +5,8 @@ description: >-
   agents, automated AI R&D, scientific discovery, evaluation, and control.
 url: "https://asi-research.com"
 baseurl: ""
-edition_label: "Early September 2026"
-edition_date: 2026-09-03
+edition_label: "November 2026"
+edition_date: 2026-11-29
 
 # Author / org
 author:
@@ -105,3 +105,5 @@ defaults:
 exclude:
   - README.md
   - LICENSE
+  - output/
+  - tmp/

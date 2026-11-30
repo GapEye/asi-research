@@ -1,0 +1,25 @@
+Does an inherited editor improve a fresh solver?
+
+ASI Research · November 2026 · Blank study worksheet
+
+## Before running
+
+- Question and primary outcome:
+- Parent and successor editor versions:
+- Exact change inherited by the successor:
+- Common starting solver and checker version:
+- Development and selection sets:
+- Held-out theorem families and date sealed:
+- Compute, time, token and checker-call budgets per editor:
+- Stopping rule, paired seeds and number of repetitions:
+- Rule for counting timeouts, abandoned edits and invalid proofs:
+
+## Compare three runs per problem and seed
+
+| Theorem / family | Seed | Editor (unchanged / parent / successor) | Solver revision | Accepted proof? | Elapsed time | Total cost including editing | Checker output |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| | | | | | | | |
+
+## After unsealing
+
+Report accepted proofs per family and paired differences. Record losses and the cost of producing the successor. Link each accepted result to its statement and proof. Document any human interventions. For another generation, seal a fresh test family before allowing edits.

@@ -856,6 +856,82 @@ main { flex: 1; }
 .not-found h1 { margin: 0; max-width: 12ch; font-size: clamp(4rem, 8vw, 7.5rem); font-weight: 500; line-height: 0.9; letter-spacing: -0.06em; }
 .not-found p { max-width: 58ch; color: var(--ink-soft); font-family: var(--font-body); font-size: 1.1rem; }
 
+/* November field report */
+.issue-cover {
+  background: #112c2b;
+  color: #f4efdf;
+  padding-block: clamp(1.5rem, 3vw, 3rem) clamp(2.6rem, 6vw, 5.5rem);
+}
+.issue-dateline {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid #57746a;
+  color: #d1dccc;
+}
+.issue-spread {
+  display: grid;
+  grid-template-columns: 1.05fr 1fr;
+  align-items: center;
+  gap: clamp(2rem, 5vw, 5rem);
+  padding-top: clamp(2.6rem, 5.3vw, 5.5rem);
+}
+.issue-lead h1 {
+  margin: 0;
+  max-width: 13ch;
+  font-family: var(--font-body);
+  font-size: clamp(3rem, 5.8vw, 5.65rem);
+  font-weight: 400;
+  line-height: 1.02;
+  letter-spacing: -.055em;
+}
+.issue-lead h1 em { color: #f2c887; }
+.issue-lead > p {
+  max-width: 53ch;
+  margin: 1.6rem 0 0;
+  color: #d9e2d8;
+  font-size: clamp(1.03rem, 1.4vw, 1.17rem);
+  line-height: 1.55;
+}
+.issue-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 1rem 1.25rem; margin-top: 2rem; }
+.issue-button { color: #112c2b; background: #f4efdf; }
+.issue-button:hover { background: #fff; }
+.issue-secondary { color: #f4efdf; text-underline-offset: .28em; font-size: .94rem; }
+.critical-plate { margin: 0; min-width: 0; padding: clamp(1.1rem, 2.6vw, 2.2rem); background: #f4efdf; color: #192d31; }
+.plate-heading { display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: .5rem; padding-bottom: .85rem; border-bottom: 1px solid #b6b6a3; }
+.plate-heading h2 { margin: 0; font: 500 clamp(1.55rem, 2.5vw, 2.35rem)/1.1 var(--font-body); letter-spacing: -.04em; }
+.critical-plate img { display: block; width: 100%; height: auto; margin-block: 1rem; }
+.critical-plate figcaption { padding-top: .85rem; border-top: 1px solid #b6b6a3; font: .95rem/1.5 var(--font-body); }
+.critical-plate a { color: #075951; text-underline-offset: .18em; }
+.issue-contents { background: #e7e3d4; color: #192d31; }
+.issue-routes { display: grid; grid-template-columns: repeat(3, 1fr); }
+.issue-routes a { position: relative; display: grid; align-content: center; gap: .45rem; padding: 1.4rem 2.4rem 1.4rem 1.15rem; border-inline-start: 1px solid #b6b6a3; text-decoration: none; }
+.issue-routes a:last-child { border-inline-end: 1px solid #b6b6a3; }
+.issue-routes a:hover { background: #f4efdf; }
+.issue-routes .mono { color: #405b53; }
+.issue-routes strong { font-weight: 600; line-height: 1.2; }
+.issue-routes a > span:last-child { position: absolute; inset-inline-end: .9rem; top: 50%; transform: translateY(-50%); }
+.issue-register { border-top: 1px solid var(--line-strong); }
+.issue-register a { display: grid; grid-template-columns: 6rem minmax(0, 1fr) auto; align-items: baseline; gap: 1rem; padding: 1.1rem 0; border-bottom: 1px solid var(--line); text-decoration: none; }
+.issue-register time { color: var(--ink-soft); }
+.issue-register strong { font-size: 1.18rem; font-weight: 500; }
+.issue-register small { display: block; margin-top: .25rem; color: var(--ink-soft); font: .95rem/1.5 var(--font-body); }
+.issue-register a:hover strong, .register-arrow { color: var(--mint); }
+#experiment { scroll-margin-top: 6rem; }
+@media (max-width: 800px) {
+  .issue-spread { grid-template-columns: 1fr; }
+  .issue-lead h1 { max-width: 17ch; }
+  .critical-plate { max-width: 560px; }
+  .issue-routes { grid-template-columns: 1fr; }
+  .issue-routes a, .issue-routes a:last-child { border-inline: 0; border-bottom: 1px solid #b6b6a3; padding-inline-start: 0; }
+}
+@media (max-width: 500px) {
+  .issue-dateline { flex-wrap: wrap; gap: .45rem; }
+  .issue-register a { grid-template-columns: 1fr auto; gap: .25rem .6rem; }
+  .issue-register time { grid-column: 1 / -1; }
+}
+
 /* Footer */
 
 .site-footer { padding-top: 4rem; border-top: 1px solid var(--line); background: var(--bg-deep); }

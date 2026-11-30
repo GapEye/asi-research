@@ -14,6 +14,7 @@ abstract: >-
   Astra model, prepared into manuscripts with human oversight, and formalized
   as Lean certificates.
 external_url: https://openai.com/index/ten-advances-in-mathematics/
+code_url: https://github.com/openai/ten-proofs
 ---
 
 OpenAI presents results across geometry, coding theory, group theory, operator
@@ -22,10 +23,23 @@ combinatorics. The company says an internal Astra version generated the
 mathematical arguments, humans helped prepare the manuscripts, and the model
 then formalized each argument in Lean.
 
-The reported inference cost to find all ten results was roughly $2,000 at
-GPT-5.6 Sol API rates. That estimate excludes model development, problem
+OpenAI estimates that the tokens used to find these ten solutions would have
+cost roughly $2,000 at Sol API rates. That estimate excludes model development, problem
 selection, human preparation, formalization infrastructure, and the wider cost
 of expert review.
+
+## Two checks on the August release
+
+On August 3, Mikołaj and Krzysztof Sienicki showed that a step in chapter 6
+of the original manuscript reversed success and failure probabilities. They
+gave a counterexample to that step and repaired the printed argument without
+changing the lemma or its parameters. Their repair does not independently
+verify or refute the chapter’s main theorem. [Versioned audit and repair](https://arxiv.org/abs/2608.14673v1)
+
+Attribution changed, too. The August 6 revision explicitly identifies earlier
+work by Gábor Kun and Andreas Thom in the construction of a nonsofic group
+in chapter 3. Compare the two abstracts to see which part of the construction
+the revision credits. [Original manuscript](https://cdn.openai.com/pdf/ten-proofs-oai-original.pdf) · [Revised manuscript](https://cdn.openai.com/pdf/ten-proofs-oai.pdf)
 
 ## Why it matters
 

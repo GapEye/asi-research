@@ -15,9 +15,11 @@
   var count = document.getElementById('result-count');
   var results = explorer.querySelector('.research-results');
   var cards = Array.prototype.slice.call(explorer.querySelectorAll('[data-research-card]'));
-  var trackButtons = Array.prototype.slice.call(explorer.querySelectorAll('[data-track]'));
+  var trackButtons = Array.prototype.slice.call(explorer.querySelectorAll('button[data-track]'));
   var presetButtons = Array.prototype.slice.call(explorer.querySelectorAll('[data-preset]'));
   var areaJumps = Array.prototype.slice.call(explorer.querySelectorAll('[data-area-jump]'));
+  var editionId = explorer.querySelector('[data-edition-id]').dataset.editionId;
+  var activeEdition = '';
   var activeTrack = '';
   var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -33,7 +35,7 @@
   }
 
   function stateIsFiltered() {
-    return Boolean(search.value.trim() || area.value || kind.value || activeTrack || code.checked || sort.value !== 'newest');
+    return Boolean(activeEdition || search.value.trim() || area.value || kind.value || activeTrack || code.checked || sort.value !== 'newest');
   }
 
   function updatePresets() {
@@ -46,6 +48,7 @@
       if (preset === 'orient') isActive = noQuery && defaultSort && area.value === 'foundations-pathways' && !kind.value && !activeTrack && !code.checked;
       if (preset === 'code') isActive = noQuery && defaultSort && code.checked && !area.value && !kind.value && !activeTrack;
       if (preset === 'benchmarks') isActive = noQuery && defaultSort && kind.value === 'benchmark' && !area.value && !activeTrack && !code.checked;
+      if (activeEdition) isActive = preset === 'edition';
       button.classList.toggle('active', isActive);
       button.setAttribute('aria-pressed', String(isActive));
     });
@@ -54,6 +57,7 @@
   function updateUrl() {
     if (!window.history || !window.history.replaceState) return;
     var params = new URLSearchParams();
+    if (activeEdition) params.set('edition', activeEdition);
     if (search.value.trim()) params.set('q', search.value.trim());
     if (area.value) params.set('area', area.value);
     if (kind.value) params.set('kind', kind.value);
@@ -81,7 +85,8 @@
       var matchesKind = !kind.value || card.dataset.kind === kind.value;
       var matchesTrack = !activeTrack || card.dataset.track === activeTrack;
       var matchesCode = !code.checked || card.dataset.code === '1';
-      var matches = matchesText && matchesArea && matchesKind && matchesTrack && matchesCode;
+      var matchesEdition = !activeEdition || card.dataset.edition === activeEdition;
+      var matches = matchesEdition && matchesText && matchesArea && matchesKind && matchesTrack && matchesCode;
 
       card.hidden = !matches;
       results.appendChild(card);
@@ -91,24 +96,26 @@
     count.textContent = visible === cards.length && !stateIsFiltered()
       ? 'Showing all ' + cards.length + ' signals'
       : 'Showing ' + visible + ' of ' + cards.length + ' signals';
+    if (activeEdition) count.textContent = visible + (visible === 1 ? ' result' : ' results') + ' in the November edition';
     empty.hidden = visible !== 0;
     clear.disabled = !stateIsFiltered();
     updatePresets();
     if (!options.skipUrl) updateUrl();
   }
 
-  function reset(options) {
+  function resetControls() {
+    activeEdition = '';
     search.value = '';
     area.value = '';
     kind.value = '';
     code.checked = false;
     sort.value = 'newest';
     setTrack('');
-    applyFilters(options);
   }
 
   function selectPreset(preset) {
-    reset({ skipUrl: true });
+    resetControls();
+    if (preset === 'edition') activeEdition = editionId;
     if (preset === 'orient') area.value = 'foundations-pathways';
     if (preset === 'code') code.checked = true;
     if (preset === 'benchmarks') kind.value = 'benchmark';
@@ -117,6 +124,7 @@
 
   function loadFromUrl() {
     var params = new URLSearchParams(window.location.search);
+    activeEdition = params.get('edition') === editionId ? editionId : '';
     search.value = params.get('q') || '';
     if (Array.prototype.some.call(area.options, function (option) { return option.value === params.get('area'); })) {
       area.value = params.get('area') || '';
@@ -136,8 +144,12 @@
   kind.addEventListener('change', function () { applyFilters(); });
   code.addEventListener('change', function () { applyFilters(); });
   sort.addEventListener('change', function () { applyFilters(); });
-  clear.addEventListener('click', function () { reset(); search.focus(); });
-  emptyClear.addEventListener('click', function () { reset(); search.focus(); });
+  function clearAndFocus() {
+    selectPreset('all');
+    search.focus();
+  }
+  clear.addEventListener('click', clearAndFocus);
+  emptyClear.addEventListener('click', clearAndFocus);
 
   trackButtons.forEach(function (button) {
     button.addEventListener('click', function () {
@@ -177,4 +189,7 @@
 
   loadFromUrl();
   applyFilters({ skipUrl: true });
+  Array.prototype.forEach.call(explorer.querySelectorAll('[data-map-controls]'), function (control) {
+    control.hidden = false;
+  });
 }());

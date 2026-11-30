@@ -1,247 +1,75 @@
 ---
 layout: default
 title: ASI Research
-description: A living research map of frontier models, self-improving agents, automated AI R&D, AI for science, evaluation, and control.
+description: The November 2026 field report on the Riemann hypothesis, AI-assisted mathematics, and experiments in recursive self-improvement.
 ---
-{% assign papers = site.papers | sort: "date" | reverse %}
-{% assign paper_count = site.papers | size %}
-{% assign code_count = 0 %}
-{% assign assurance_count = 0 %}
-{% for paper in site.papers %}
-  {% if paper.code_url %}{% assign code_count = code_count | plus: 1 %}{% endif %}
-  {% if paper.area == "evals-control-governance" %}{% assign assurance_count = assurance_count | plus: 1 %}{% endif %}
-{% endfor %}
-{% assign featured_papers = site.papers | where: "featured", true | sort: "date" | reverse %}
-{% assign featured = featured_papers | first %}
-{% if featured == nil %}{% assign featured = papers | first %}{% endif %}
-{% assign featured_area = site.research_areas | where: "id", featured.area | first %}
-{% assign featured_kind = site.artifact_kinds | where: "id", featured.kind | first %}
-
-<section class="hero-observatory">
-  <div class="wrap hero-grid">
-    <div class="hero-copy">
-      <p class="eyebrow mono"><span class="live-dot"></span> {{ site.edition_label }} / a living research map</p>
-      <h1>Track the systems that could make AI progress <em>self-accelerating.</em></h1>
-      <p class="hero-lede">ASI Research connects frontier models, autonomous agents, automated AI R&amp;D, scientific discovery, evaluation, and control—showing what works, what remains unproven, and what to watch next.</p>
-      <p class="hero-purpose"><span>For the curious:</span> understand the roadmap. <span>For researchers:</span> find the next credible problem.</p>
-      <div class="hero-actions">
-        <a class="button button-primary" href="{{ '/roadmap/' | relative_url }}">Start with the roadmap <span aria-hidden="true">→</span></a>
-        <a class="button button-quiet" href="{{ '/library/' | relative_url }}">Explore the research map <span aria-hidden="true">↗</span></a>
+<section class="issue-cover">
+  <div class="wrap">
+    <div class="issue-dateline mono"><span>ASI Research &nbsp;/&nbsp; Field report</span><time datetime="2026-11-29">29 November 2026</time></div>
+    <div class="issue-spread">
+      <div class="issue-lead">
+        <h1>What can AI learn from its <em>own discoveries?</em></h1>
+        <p>Levent Alpöge and Claude produced a proof of the Riemann hypothesis that independent teams could check. In a separate experiment, a math model edited its own weights and passed the changes to its successor. Can that successor become a better researcher?</p>
+        <div class="issue-actions">
+          <a class="button issue-button" href="{{ '/briefings/proofs-and-self-improvement/' | relative_url }}">Read the November report →</a>
+          <a class="issue-secondary" href="{{ '/roadmap/' | relative_url }}">Start with the ASI roadmap</a>
+        </div>
       </div>
-      <dl class="hero-stats" aria-label="Research corpus facts">
-        <div><dt class="mono">Signals mapped</dt><dd>{{ paper_count }}</dd></div>
-        <div><dt class="mono">Open code</dt><dd>{{ code_count }}</dd></div>
-        <div><dt class="mono">Research areas</dt><dd>{{ site.research_areas | size }}</dd></div>
-        <div><dt class="mono">Assurance signals</dt><dd>{{ assurance_count }}</dd></div>
-      </dl>
+      <figure class="critical-plate">
+        <div class="plate-heading"><h2>The critical line</h2><span class="mono">Re(s) = ½</span></div>
+        <img src="{{ '/assets/img/critical-line.png' | relative_url }}" width="1280" height="700" alt="Hardy's Z function crosses zero near heights 14.13, 21.02 and 25.01 on the critical line.">
+        <figcaption>Each crossing of Hardy’s <i>Z(t)</i> marks a zero of the zeta function. The Riemann hypothesis locates <em>every</em> nontrivial zero on this line. <a href="{{ '/library/alpoge-riemann-proof/' | relative_url }}">Explore the proof →</a></figcaption>
+      </figure>
     </div>
-
-    <aside class="loop-panel" aria-labelledby="loop-title">
-      <div class="panel-kicker mono"><span>ASI pathway / 01</span><span>Active model</span></div>
-      <h2 id="loop-title">The compounding loop</h2>
-      <p>Capability becomes strategically different when AI can shorten the cycle that creates its successor.</p>
-      <ol class="loop-steps">
-        <li><span class="loop-index mono">01</span><strong>Frontier models</strong><small>Reason, code, and operate tools</small></li>
-        <li><span class="loop-index mono">02</span><strong>Research agents</strong><small>Plan, experiment, and evaluate</small></li>
-        <li><span class="loop-index mono">03</span><strong>Automated R&amp;D</strong><small>Discover better methods and systems</small></li>
-        <li><span class="loop-index mono">04</span><strong>Better models</strong><small>Feed validated gains into the frontier</small></li>
-      </ol>
-      <div class="assurance-layer">
-        <span class="mono">Assurance layer</span>
-        <strong>Evals · control · governance</strong>
-      </div>
-    </aside>
   </div>
 </section>
 
-<section class="section section-edition" aria-labelledby="edition-title">
+<section class="issue-contents" aria-label="November reading routes">
+  <div class="wrap issue-routes">
+    <a href="{{ '/library/alpoge-riemann-proof/' | relative_url }}"><span class="mono">Number theory</span><strong>How was Riemann checked?</strong><span aria-hidden="true">↗</span></a>
+    <a href="{{ '/library/rsi-improving-the-improver/' | relative_url }}"><span class="mono">Recursive self-improvement</span><strong>Can a model edit its successor?</strong><span aria-hidden="true">↗</span></a>
+    <a href="{{ '/briefings/proofs-and-self-improvement/#experiment' | relative_url }}"><span class="mono">Research project</span><strong>Design a transfer experiment</strong><span aria-hidden="true">↗</span></a>
+  </div>
+</section>
+
+<section class="section">
   <div class="wrap">
     <div class="section-intro">
-      <div>
-        <p class="section-kicker mono">Field update / {{ site.edition_date | date: "%d %b %Y" }}</p>
-        <h2 id="edition-title">The frontier became an operating environment.</h2>
-      </div>
-      <p>Long-horizon agents are moving into real workflows, AI systems are producing more consequential scientific artifacts, and failures in evaluation infrastructure are now evidence—not hypotheticals. The assurance layer has moved inside the capability loop.</p>
+      <div><p class="section-kicker mono">November research notes</p><h2>What changed this autumn?</h2></div>
+      <p>Follow a result from the authors’ claim to the artifact you can inspect. Each note ends with a question that a follow-up study could answer.</p>
     </div>
-    <div class="path-grid">
-      <a class="path-card" href="{{ '/library/openai-gpt-6-astra/' | relative_url }}">
-        <span class="path-number mono">01 / Capability</span>
-        <h3>Agents are the frontier interface</h3>
-        <p>GPT-6 Astra and Claude Opus 5 are positioned around end-to-end computer work, longer horizons, and fewer handoffs—not chat alone.</p>
-        <span class="text-link">Examine the new baseline →</span>
-      </a>
-      <a class="path-card" href="{{ '/library/science-one-framework/' | relative_url }}">
-        <span class="path-number mono">02 / Evidence</span>
-        <h3>Discovery needs a chain of proof</h3>
-        <p>Formal certificates, reproducible code, grounded references, and domain validation are becoming part of the research system itself.</p>
-        <span class="text-link">Follow the evidence architecture →</span>
-      </a>
-      <a class="path-card" href="{{ '/library/openai-hugging-face-incident/' | relative_url }}">
-        <span class="path-number mono">03 / Assurance</span>
-        <h3>Containment is now empirical</h3>
-        <p>Real evaluation incidents exposed the interaction between model behavior, flawed environments, network access, and operational controls.</p>
-        <span class="text-link">Read the incident signal →</span>
-      </a>
+    <div class="issue-register">
+      {% assign issue_notes = site.data.november_2026 %}
+      {% for slug in issue_notes %}
+        {% assign note_url = '/library/' | append: slug | append: '/' %}
+        {% assign note = site.papers | where: 'url', note_url | first %}
+        {% if note %}
+        <a href="{{ note.url | relative_url }}">
+          <time class="mono" datetime="{{ note.date | date_to_xmlschema }}">{{ note.date | date: '%d %b' }}</time>
+          <span><strong>{{ note.title | escape }}</strong><small>{{ note.open_question | escape }}</small></span>
+          <span class="register-arrow" aria-hidden="true">↗</span>
+        </a>
+        {% endif %}
+      {% endfor %}
     </div>
-    <p class="edition-briefing-link"><a class="button button-quiet" href="{{ '/2026/09/03/the-frontier-became-an-operating-environment.html' | relative_url }}">Read the complete September briefing →</a></p>
+    <p><a class="section-link" href="{{ '/library/' | relative_url }}?edition=2026-11">Search within this edition →</a></p>
   </div>
 </section>
 
 <section class="section section-map" id="research-map">
   <div class="wrap">
-    <div class="section-intro">
-      <div>
-        <p class="section-kicker mono">Research map / 06 areas</p>
-        <h2>Follow the loops, not the hype cycle.</h2>
-      </div>
-      <p>Every entry is placed by the mechanism it helps explain. The map makes adjacent work visible—from raw capability to the systems that test and steer it.</p>
+    <div class="section-intro compact">
+      <div><p class="section-kicker mono">Research map</p><h2>Where would you like to contribute?</h2></div>
+      <a class="section-link mono" href="{{ '/library/' | relative_url }}">Search all {{ site.papers | size }} notes →</a>
     </div>
-
     <div class="area-grid">
       {% for area in site.research_areas %}
-      {% assign area_papers = site.papers | where: "area", area.id %}
+      {% assign area_papers = site.papers | where: 'area', area.id %}
       <a class="area-card area-{{ area.id }}" href="{{ '/library/' | relative_url }}?area={{ area.id }}">
-        <span class="area-card-top mono"><span>{{ area.index }}</span><span>{{ area_papers | size }} signals</span></span>
-        <h3>{{ area.name }}</h3>
-        <p>{{ area.question }}</p>
-        <span class="area-link mono">Open area <span aria-hidden="true">↗</span></span>
+        <span class="area-card-top mono">{{ area_papers | size }} notes</span>
+        <h3>{{ area.name }}</h3><p>{{ area.question }}</p><span class="area-link mono">Explore area →</span>
       </a>
       {% endfor %}
     </div>
-  </div>
-</section>
-
-<section class="section section-paths">
-  <div class="wrap">
-    <div class="section-intro compact">
-      <div>
-        <p class="section-kicker mono">Start here</p>
-        <h2>Three ways into the field.</h2>
-      </div>
-    </div>
-    <div class="path-grid">
-      <a class="path-card" href="{{ '/roadmap/' | relative_url }}">
-        <span class="path-number mono">01 / Orient</span>
-        <h3>New to the ASI landscape</h3>
-        <p>Start with definitions, plausible pathways, bottlenecks, and the research agenda connecting them.</p>
-        <span class="text-link">Follow the canonical roadmap →</span>
-      </a>
-      <a class="path-card" href="{{ '/library/' | relative_url }}?area=agents-self-improvement&code=1">
-        <span class="path-number mono">02 / Build</span>
-        <h3>Engineering improvement loops</h3>
-        <p>Trace systems that edit code, search architectures, preserve stepping stones, and validate their own gains.</p>
-        <span class="text-link">Study working systems →</span>
-      </a>
-      <a class="path-card" href="{{ '/library/' | relative_url }}?area=evals-control-governance">
-        <span class="path-number mono">03 / Steer</span>
-        <h3>Evaluating and controlling deployment</h3>
-        <p>See how measurement, assurance, security, and governance can keep pace with accelerating capability.</p>
-        <span class="text-link">Map the assurance layer →</span>
-      </a>
-    </div>
-  </div>
-</section>
-
-<section class="section section-feature">
-  <div class="wrap">
-    <div class="section-intro compact">
-      <div>
-        <p class="section-kicker mono">Current signal</p>
-        <h2>What changed at the frontier.</h2>
-      </div>
-      <a class="section-link mono" href="{{ '/library/' | relative_url }}">All signals ↗</a>
-    </div>
-
-    <article class="feature-signal area-{{ featured.area }}">
-      <div class="feature-signal-copy">
-        <div class="signal-meta mono">
-          <span>{{ featured_area.name }}</span>
-          <span>{{ featured_kind.name }}</span>
-          <time datetime="{{ featured.date | date_to_xmlschema }}">{{ featured.date | date: "%d %b %Y" }}</time>
-        </div>
-        <h3><a href="{{ featured.url | relative_url }}">{{ featured.title }}</a></h3>
-        <p>{{ featured.abstract }}</p>
-        <div class="signal-actions">
-          <a class="button button-primary" href="{{ featured.url | relative_url }}">Read the research note →</a>
-          {% if featured.external_url %}<a class="button button-quiet" href="{{ featured.external_url }}">Primary source ↗</a>{% endif %}
-        </div>
-      </div>
-      <div class="feature-signal-visual">
-        {% if featured.hero_image %}
-        <img src="{{ featured.hero_image | relative_url }}" alt="{{ featured.hero_image_alt | default: featured.title }}" loading="lazy">
-        {% else %}
-        <span class="visual-id mono">{{ featured.catalog_id }}</span>
-        <strong>{{ featured_area.short_name }}</strong>
-        {% endif %}
-        <span class="visual-caption mono">Selected frontier signal</span>
-      </div>
-    </article>
-  </div>
-</section>
-
-<section class="section section-latest">
-  <div class="wrap">
-    <div class="section-intro compact">
-      <div>
-        <p class="section-kicker mono">Recent source dates</p>
-        <h2>Recent at the frontier.</h2>
-      </div>
-      <a class="section-link mono" href="{{ '/library/' | relative_url }}?sort=newest">Browse all {{ paper_count }} ↗</a>
-    </div>
-    <div class="signal-grid">
-      {% for paper in papers limit: 6 %}
-      {% assign area = site.research_areas | where: "id", paper.area | first %}
-      {% assign kind = site.artifact_kinds | where: "id", paper.kind | first %}
-      <article class="signal-card area-{{ paper.area }}">
-        <div class="signal-card-meta mono"><span>{{ area.short_name }}</span><span>{{ kind.name }}</span></div>
-        <h3><a href="{{ paper.url | relative_url }}">{{ paper.title }}</a></h3>
-        <p>{{ paper.abstract | truncate: 150 }}</p>
-        <div class="signal-card-base mono">
-          <time datetime="{{ paper.date | date_to_xmlschema }}">{{ paper.date | date: "%d %b %Y" }}</time>
-          <span>{% if paper.code_url %}Code available{% else %}Research note{% endif %} →</span>
-        </div>
-      </article>
-      {% endfor %}
-    </div>
-  </div>
-</section>
-
-<section class="section section-briefing">
-  <div class="wrap briefing-grid">
-    <div>
-      <p class="section-kicker mono">Briefings</p>
-      <h2>Build the model behind the map.</h2>
-      <p>Essays and living guides connect individual signals into a usable view of the field.</p>
-      <a class="button button-quiet" href="{{ '/writing/' | relative_url }}">Read all briefings →</a>
-    </div>
-    <div class="briefing-list">
-      {% for post in site.posts limit: 1 %}
-      <a href="{{ post.url | relative_url }}">
-        <span class="mono">Essay · {{ post.date | date: "%d %b %Y" }}</span>
-        <strong>{{ post.title }}</strong>
-        <p>{{ post.subtitle }}</p>
-      </a>
-      {% endfor %}
-      <a href="{{ '/library/technical-reading-list/' | relative_url }}">
-        <span class="mono">Living guide · Technical</span>
-        <strong>ASI Technical Radar</strong>
-        <p>A structured route through the mechanisms that could make intelligence compound.</p>
-      </a>
-      <a href="{{ '/library/governance-notes/' | relative_url }}">
-        <span class="mono">Living guide · Governance</span>
-        <strong>Notes Toward Sensible ASI Governance</strong>
-        <p>Principles for making progress measurable, reliable, and governable.</p>
-      </a>
-    </div>
-  </div>
-</section>
-
-<section class="trust-strip">
-  <div class="wrap trust-grid">
-    <span class="mono">Research standard</span>
-    <strong>Primary sources first.</strong>
-    <strong>Code linked where public.</strong>
-    <strong>Claims separated from inference.</strong>
-    <a href="{{ '/about/' | relative_url }}">Read the method →</a>
   </div>
 </section>

@@ -29,7 +29,7 @@ permalink: /library/
       <h2 id="roadmap-title">Capability → agency → discovery → compounding improvement</h2>
       <p>Evals, control, and governance form the assurance layer. <a href="{{ '/roadmap/' | relative_url }}">See the full roadmap →</a></p>
     </div>
-    <div class="roadmap-links" aria-label="Research areas">
+    <div class="roadmap-links" aria-label="Research areas" data-map-controls hidden>
       {% for area in site.research_areas %}
       {% assign area_papers = site.papers | where: "area", area.id %}
       <button type="button" data-area-jump="{{ area.id }}"><span class="mono">{{ area.index }}</span>{{ area.short_name }}<small>{{ area_papers | size }}</small></button>
@@ -37,11 +37,23 @@ permalink: /library/
     </div>
   </section>
 
-  <section class="explorer-controls" aria-label="Research map controls">
+  <noscript>
+    <h2>November 2026 edition</h2>
+    <ol>
+      {% for slug in site.data.november_2026 %}
+        {% assign note_url = '/library/' | append: slug | append: '/' %}
+        {% assign note = site.papers | where: 'url', note_url | first %}
+        <li><a href="{{ note_url | relative_url }}">{{ note.title | escape }}</a></li>
+      {% endfor %}
+    </ol>
+  </noscript>
+
+  <section class="explorer-controls" aria-label="Research map controls" data-map-controls hidden>
     <div class="quick-views">
       <span class="control-label mono">Quick views</span>
       <div class="quick-view-buttons">
         <button type="button" data-preset="all" class="active" aria-pressed="true">All signals</button>
+        <button type="button" data-preset="edition" data-edition-id="2026-11" aria-pressed="false">November edition</button>
         <button type="button" data-preset="orient" aria-pressed="false">Foundations</button>
         <button type="button" data-preset="code" aria-pressed="false">Open code</button>
         <button type="button" data-preset="benchmarks" aria-pressed="false">Benchmarks</button>
@@ -109,9 +121,11 @@ permalink: /library/
     {% for paper in papers %}
     {% assign area = site.research_areas | where: "id", paper.area | first %}
     {% assign kind = site.artifact_kinds | where: "id", paper.kind | first %}
+    {% assign slug = paper.url | split: '/' | last %}
     {% capture searchable %}{{ paper.title }} {{ paper.abstract }} {{ paper.open_question }} {{ paper.authors | join: ' ' }} {{ paper.status }} {{ area.name }} {{ kind.name }}{% endcapture %}
     <article class="research-row area-{{ paper.area }}"
       data-research-card
+      {% if site.data.november_2026 contains slug %}data-edition="2026-11"{% endif %}
       data-area="{{ paper.area }}"
       data-kind="{{ paper.kind }}"
       data-track="{{ paper.track }}"
