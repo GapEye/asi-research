@@ -905,7 +905,7 @@ main { flex: 1; }
 .critical-plate figcaption { padding-top: .85rem; border-top: 1px solid #b6b6a3; font: .95rem/1.5 var(--font-body); }
 .critical-plate a { color: #075951; text-underline-offset: .18em; }
 .issue-contents { background: #e7e3d4; color: #192d31; }
-.issue-routes { display: grid; grid-template-columns: repeat(3, 1fr); }
+.issue-routes { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); }
 .issue-routes a { position: relative; display: grid; align-content: center; gap: .45rem; padding: 1.4rem 2.4rem 1.4rem 1.15rem; border-inline-start: 1px solid #b6b6a3; text-decoration: none; }
 .issue-routes a:last-child { border-inline-end: 1px solid #b6b6a3; }
 .issue-routes a:hover { background: #f4efdf; }

@@ -48,6 +48,12 @@ Optional fields include `code_url`, `pdf`, `featured`, `hero_image`,
 Artifact kinds are `paper`, `model-release`, `benchmark`, `system`,
 `framework`, and `living-guide`.
 
+## Frontier training game
+
+The homepage links to Gradient Works at `/frontier-training/`. To update the game,
+copy `play.html` from the [game repository](https://github.com/GapEye/frontier-training-education-game)
+to `frontier-training/index.html`. The file includes the game's scripts, art, fonts, and font licenses.
+
 ## Local preview
 
 The production site is built by GitHub Pages. Use the Ruby version pinned in
