@@ -1,0 +1,153 @@
+date: "2026-12-01"
+checked_at: "2026-12-01T20:21:03Z"
+benchmark_source: https://www.aboutamazon.com/amazon-ergo
+benchmarks:
+  - id: deepswe
+    name: DeepSWE
+    measure: pass@1
+    unit: "%"
+    description: Share of software engineering tasks solved on a single attempt in Amazon’s evaluation.
+  - id: terminal
+    name: Terminal-Bench 4.0
+    measure: pass@1
+    unit: "%"
+    description: Share of command-line tasks solved on a single attempt in Amazon’s evaluation.
+  - id: automation
+    name: AutomationBench-AA
+    measure: task objective score
+    unit: "%"
+    description: Average share of objectives completed in workplace apps while respecting task rules, measured by Artificial Analysis.
+
+models:
+  - id: ergo
+    name: Amazon Ergo 1.0
+    developer: Amazon
+    license: Amazon Ergo Open-Weights License
+    license_url: https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-amazon-ergo-1-0-license.html
+    weights_url: https://huggingface.co/Amazon-FMR/Ergo
+    use_url: https://openrouter.ai/chat?models=amazon/ergo-1.0
+    use_label: Open playground
+    speed_source: https://openrouter.ai/amazon/ergo-1.0
+    speed_credit: OpenRouter provider table
+    speeds:
+      - {name: Amazon Bedrock (US), value: 168}
+      - {name: Amazon Bedrock (standard), value: 141}
+    deepswe: 74.2
+    terminal: 46.2
+    automation: 70.0
+
+  - id: kimi
+    name: Kimi K3.1 Pro
+    developer: Moonshot AI
+    license: Kimi K3.1-Pro License
+    license_url: https://huggingface.co/moonshotai/Kimi-K3.1-Pro/blob/main/LICENSE
+    weights_url: https://huggingface.co/moonshotai/Kimi-K3.1-Pro
+    use_url: https://openrouter.ai/chat?models=moonshotai/kimi-k3.1-pro
+    use_label: Open playground
+    speed_source: https://openrouter.ai/moonshotai/kimi-k3.1-pro
+    speed_credit: OpenRouter provider table
+    speeds:
+      - {name: Modal, value: 77}
+      - {name: Amazon Bedrock, value: 44}
+      - {name: Fireworks, value: 42}
+      - {name: Together, value: 39}
+      - {name: Moonshot AI, value: 26}
+    deepswe: 77.9
+    terminal: 63.3
+    automation: 73.3
+
+  - id: glm
+    name: GLM-5.3
+    developer: Z.ai
+    license: GLM-5.3 License
+    license_url: https://huggingface.co/zai-org/GLM-5.3/blob/main/LICENSE
+    weights_url: https://huggingface.co/zai-org/GLM-5.3
+    use_url: https://openrouter.ai/chat?models=z-ai/glm-5.3
+    use_label: Open playground
+    speed_source: https://openrouter.ai/z-ai/glm-5.3
+    speed_credit: OpenRouter provider table
+    speeds:
+      - {name: DigitalOcean, value: 98}
+      - {name: Modal, value: 91}
+      - {name: Z.ai, value: 85}
+      - {name: Amazon Bedrock, value: 75}
+      - {name: Fireworks, value: 75}
+    deepswe: 69.5
+    terminal: 36.9
+    automation: 62.2
+
+  - id: inkling
+    name: Inkling 2 Small
+    developer: Thinking Machines Lab
+    license: Apache 2.0
+    license_url: https://www.apache.org/licenses/LICENSE-2.0
+    weights_url: https://huggingface.co/thinkingmachines/Inkling-2-Small
+    use_url: https://openrouter.ai/chat?models=thinkingmachines/inkling-2-small
+    use_label: Open playground
+    speed_source: https://openrouter.ai/thinkingmachines/inkling-2-small
+    speed_credit: OpenRouter provider table
+    speeds:
+      - {name: Together, value: 217}
+      - {name: Cloudflare, value: 165}
+      - {name: Modal, value: 102}
+      - {name: Fireworks, value: 33}
+    deepswe: 67.3
+    terminal: 12.9
+    automation: 45.6
+
+  - id: mistral
+    name: Mistral Large 4
+    developer: Mistral AI
+    license: Mistral Ecosystem Open-Weight License
+    license_url: https://huggingface.co/mistralai/Mistral-Large-4-1T-A52B/blob/main/LICENSE
+    weights_url: https://huggingface.co/mistralai/Mistral-Large-4-1T-A52B
+    use_url: https://openrouter.ai/chat?models=mistralai/mistral-large-4-0
+    use_label: Open playground
+    speed_source: https://openrouter.ai/mistralai/mistral-large-4-0
+    speed_credit: OpenRouter provider table
+    speeds:
+      - {name: Mistral (standard), value: 58}
+      - {name: Mistral (EU), value: 54}
+    deepswe: 59.1
+    terminal: 30.1
+    automation: 57.8
+
+  - id: muse
+    name: Muse Spark Open
+    developer: Meta
+    license: Muse Model License
+    license_url: https://huggingface.co/meta-models/Muse-Spark-Open-816B-A42B-NVFP4/blob/main/LICENSE.md
+    weights_url: https://huggingface.co/meta-models/Muse-Spark-Open-816B-A42B-NVFP4
+    use_url: https://openrouter.ai/chat?models=meta/muse-spark-open
+    use_label: Open playground
+    speed_source: https://openrouter.ai/meta/muse-spark-open
+    speed_credit: OpenRouter provider table
+    speeds:
+      - {name: Modal, value: 187}
+      - {name: Baseten, value: 179}
+      - {name: Fireworks, value: 162}
+      - {name: Together, value: 55}
+    deepswe: 56.6
+    terminal: 5.1
+    automation: 49.7
+
+  - id: beam
+    name: Beam 1.0
+    checked_at: "2026-12-01T20:22:01Z"
+    developer: Reflection
+    license: Apache 2.0
+    license_url: https://www.apache.org/licenses/LICENSE-2.0
+    weights_url: https://huggingface.co/reflection/Beam-1.0-501B-A23B
+    use_url: https://openrouter.ai/chat?models=reflection/beam-1.0-501b-a23b
+    use_label: Open playground
+    speed_source: https://openrouter.ai/reflection/beam-1.0-501b-a23b
+    speed_credit: OpenRouter provider table
+    speeds:
+      - {name: Baseten, value: 453}
+      - {name: CoreWeave, value: 323}
+      - {name: Together, value: 280}
+      - {name: Nebius Token Factory, value: 201}
+      - {name: DigitalOcean, value: 179}
+    deepswe: 42.0
+    terminal: 4.5
+    automation: 48.5

@@ -877,7 +877,7 @@ main { flex: 1; }
   gap: clamp(2rem, 5vw, 5rem);
   padding-top: clamp(2.6rem, 5.3vw, 5.5rem);
 }
-.issue-lead h1 {
+.issue-lead h2 {
   margin: 0;
   max-width: 13ch;
   font-family: var(--font-body);
@@ -886,7 +886,7 @@ main { flex: 1; }
   line-height: 1.02;
   letter-spacing: -.055em;
 }
-.issue-lead h1 em { color: #f2c887; }
+.issue-lead h2 em { color: #f2c887; }
 .issue-lead > p {
   max-width: 53ch;
   margin: 1.6rem 0 0;
@@ -921,7 +921,7 @@ main { flex: 1; }
 #experiment { scroll-margin-top: 6rem; }
 @media (max-width: 800px) {
   .issue-spread { grid-template-columns: 1fr; }
-  .issue-lead h1 { max-width: 17ch; }
+  .issue-lead h2 { max-width: 17ch; }
   .critical-plate { max-width: 560px; }
   .issue-routes { grid-template-columns: 1fr; }
   .issue-routes a, .issue-routes a:last-child { border-inline: 0; border-bottom: 1px solid #b6b6a3; padding-inline-start: 0; }

@@ -1,0 +1,5 @@
+<li class="model-chart-row{% if include.highlight %} model-chart-highlight{% endif %}">
+  <span class="model-chart-label">{{ include.label | escape }}</span>
+  <span class="model-chart-track" aria-hidden="true"><span style="width: {{ include.value | times: 100.0 | divided_by: include.maximum }}%"></span></span>
+  <span class="model-chart-value">{{ include.value }}{{ include.suffix }}</span>
+</li>

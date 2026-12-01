@@ -1,0 +1,91 @@
+---
+layout: default
+title: Open-weight model guide
+description: Compare provider speeds and benchmark scores for Amazon Ergo, Kimi K3.1 Pro, GLM-5.3, Inkling 2 Small, Mistral Large 4, Muse Spark Open, and Beam. Find their weights and hosted inference links.
+permalink: /open-models/
+model_guide: true
+---
+{% assign guide = site.data.open_models %}
+<div class="model-feature model-guide">
+  <div class="wrap">
+    <div class="model-dateline"><span>ASI Research / Model guide</span><time datetime="{{ guide.date }}">{{ guide.date | date: '%-d %B %Y' }}</time></div>
+    <header class="model-guide-intro">
+      <div>
+        <h1>Open-weight <em>model guide</em></h1>
+        <p>Compare {{ guide.models | size }} models on software engineering, terminal work, and office automation. See how quickly a provider serves each one, then try it or download the weights.</p>
+        <a class="model-text-link" href="#model-index">Jump to models and access</a>
+      </div>
+      <aside class="model-spotlight" aria-labelledby="ergo-heading">
+        <span class="model-overline">December release</span>
+        <h2 id="ergo-heading">Amazon Ergo 1.0</h2>
+        <p>Amazon reports over <strong>400 output tokens/sec</strong> on standard Bedrock with Trainium3. Ergo uses 55 billion of its 1.1 trillion parameters per token and accepts up to a million tokens of context.</p>
+        <a href="https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-amazon-ergo-1-0.html">Use Ergo on Amazon Bedrock</a>
+      </aside>
+    </header>
+
+    <div class="model-chart-grid model-explorer">
+      <section data-chart-picker aria-label="Compare provider speeds">
+        <div class="model-chart-control" hidden>
+          <label for="speed-picker">Compare providers for</label>
+          <select id="speed-picker" aria-controls="speed-charts">
+            {% for model in guide.models %}<option value="{{ model.id }}">{{ model.name | escape }}</option>{% endfor %}
+          </select>
+        </div>
+        <div id="speed-charts">
+          {% for model in guide.models %}{% include model-chart.html model=model %}{% endfor %}
+        </div>
+      </section>
+      <section data-chart-picker aria-label="Compare benchmark scores">
+        <div class="model-chart-control" hidden>
+          <label for="benchmark-picker">Compare models on</label>
+          <select id="benchmark-picker" aria-controls="benchmark-charts">
+            {% for benchmark in guide.benchmarks %}<option value="{{ benchmark.id }}">{{ benchmark.name | escape }}</option>{% endfor %}
+          </select>
+        </div>
+        <div id="benchmark-charts">
+          {% for benchmark in guide.benchmarks %}{% include model-chart.html benchmark=benchmark %}{% endfor %}
+        </div>
+      </section>
+    </div>
+
+    <div class="model-method">
+      <h2>How to read the charts</h2>
+      <p>OpenRouter divides generated tokens by elapsed time from request to final token, including the initial wait. These medians reflect traffic on the listed routes. Prompt length, provider load, and routing can change the rate you see. AWS reports Ergo’s launch speed under its own serving conditions. <a href="https://openrouter.ai/blog/insights/evaluate-llm-provider-performance/">OpenRouter’s method</a></p>
+      <p>Amazon ran DeepSWE and Terminal-Bench 4.0 and reported the share of tasks solved in one attempt (pass@1). Its AutomationBench-AA column comes from Artificial Analysis, which scores completed objectives across simulated workplace tasks. Higher scores indicate better performance on each test. <a href="{{ guide.benchmark_source }}">Amazon’s results</a> · <a href="https://artificialanalysis.ai/evaluations/automationbench-aa">AutomationBench-AA</a></p>
+    </div>
+  </div>
+</div>
+
+<section class="model-index" id="model-index" aria-labelledby="index-heading">
+  <div class="wrap">
+    <h2 id="index-heading">Models and access</h2>
+    <p>Each model has downloadable weights. The linked license sets the terms for using, modifying, and redistributing them.</p>
+    <table class="model-table">
+      <caption class="visually-hidden">Benchmark results, weight licenses and access links for all {{ guide.models | size }} models</caption>
+      <thead><tr>
+        <th scope="col">Model and license</th>
+        {% for metric in guide.benchmarks %}<th scope="col">{{ metric.name | escape }} <small>{{ metric.measure }}, {{ metric.unit }}</small></th>{% endfor %}
+        <th scope="col">Use the model</th>
+      </tr></thead>
+      <tbody>
+        {% for model in guide.models %}
+        <tr id="model-{{ model.id }}">
+          <th scope="row">
+            <span class="model-maker">{{ model.developer | escape }}</span>
+            <strong>{{ model.name | escape }}</strong>
+            <a class="model-license" href="{{ model.license_url | escape }}">{{ model.license | escape }}</a>
+          </th>
+          {% for metric in guide.benchmarks %}
+          <td class="model-score"><small aria-hidden="true">{{ metric.name | escape }}</small>{{ model[metric.id] }}{{ metric.unit }}</td>
+          {% endfor %}
+          <td class="model-access">
+            <a href="{{ model.use_url | escape }}" aria-label="{{ model.use_label | escape }} for {{ model.name | escape }}">{{ model.use_label | escape }}</a>
+            <a href="{{ model.weights_url | escape }}" aria-label="Model weights for {{ model.name | escape }}">Model weights</a>
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</section>
+<script src="{{ '/assets/js/open-models.js' | relative_url }}" defer></script>

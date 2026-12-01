@@ -1,14 +1,36 @@
 ---
 layout: default
 title: ASI Research
-description: The November 2026 field report on the Riemann hypothesis, AI-assisted mathematics, and experiments in recursive self-improvement.
+description: Compare open-weight models including Amazon Ergo by provider speed and benchmark results, and explore research on AI-assisted mathematics and self-improvement.
+model_guide: true
 ---
+{% assign guide = site.data.open_models %}
+{% assign featured_model = guide.models | where: 'id', 'kimi' | first %}
+{% assign featured_benchmark = guide.benchmarks | first %}
+<section class="model-feature" aria-labelledby="model-feature-title">
+  <div class="wrap">
+    <div class="model-dateline"><span>ASI Research / Model guide</span><time datetime="{{ guide.date }}">{{ guide.date | date: '%-d %B %Y' }}</time></div>
+    <div class="model-feature-intro">
+      <h1 id="model-feature-title">How fast are <em>open models?</em></h1>
+      <div>
+        {% assign kimi_rates = featured_model.speeds | map: 'value' | sort %}
+        <p>Kimi K3.1 Pro delivered {{ kimi_rates | first }} to {{ kimi_rates | last }} output tokens per second across the providers shown. Compare it with Amazon Ergo and other open-weight models on coding and automation tasks.</p>
+        <a class="button model-primary" href="{{ '/open-models/' | relative_url }}">Explore the open-model guide</a>
+      </div>
+    </div>
+    <div class="model-chart-grid">
+      {% include model-chart.html model=featured_model %}
+      {% include model-chart.html benchmark=featured_benchmark %}
+    </div>
+  </div>
+</section>
+
 <section class="issue-cover">
   <div class="wrap">
     <div class="issue-dateline mono"><span>ASI Research &nbsp;/&nbsp; Field report</span><time datetime="2026-11-29">29 November 2026</time></div>
     <div class="issue-spread">
       <div class="issue-lead">
-        <h1>What can AI learn from its <em>own discoveries?</em></h1>
+        <h2>What can AI learn from its <em>own discoveries?</em></h2>
         <p>Levent Alpöge and Claude produced a proof of the Riemann hypothesis that independent teams could check. In a separate experiment, a math model edited its own weights and passed the changes to its successor. Can that successor become a better researcher?</p>
         <div class="issue-actions">
           <a class="button issue-button" href="{{ '/briefings/proofs-and-self-improvement/' | relative_url }}">Read the November report →</a>

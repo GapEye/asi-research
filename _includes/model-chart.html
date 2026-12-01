@@ -1,0 +1,46 @@
+{% assign chart_model = include.model %}
+{% assign metric = include.benchmark %}
+{% if chart_model %}
+  {% assign plot_id = chart_model.id %}
+  {% assign maximum = chart_model.speeds | map: 'value' | sort | last | plus: 49 | divided_by: 50 | times: 50 %}
+{% else %}
+  {% assign plot_id = metric.id %}
+  {% assign maximum = 100 %}
+{% endif %}
+<figure class="model-chart{% if metric %} model-chart-benchmark{% endif %}" data-plot="{{ plot_id }}" aria-labelledby="chart-{{ plot_id }}">
+  <figcaption>
+    <span class="model-overline">{% if chart_model %}Provider output speed{% else %}Benchmark performance{% endif %}</span>
+    <div class="model-chart-title">
+      <h2 id="chart-{{ plot_id }}">{% if chart_model %}{{ chart_model.name }}{% else %}{{ metric.name }}{% endif %}</h2>
+      <span>{% if chart_model %}tokens/sec{% else %}{{ metric.measure }} · {{ metric.unit }}{% endif %}</span>
+    </div>
+  </figcaption>
+  <ul class="model-chart-rows">
+    {% if chart_model %}
+      {% for route in chart_model.speeds %}
+        {% include model-chart-row.html label=route.name value=route.value maximum=maximum %}
+      {% endfor %}
+    {% else %}
+      {% assign ranked = site.data.open_models.models | sort: metric.id | reverse %}
+      {% for item in ranked %}
+        {% assign score = item[metric.id] %}
+        {% assign highlight = false %}
+        {% if item.id == 'ergo' %}{% assign highlight = true %}{% endif %}
+        {% include model-chart-row.html label=item.name value=score maximum=maximum suffix=metric.unit highlight=highlight %}
+      {% endfor %}
+    {% endif %}
+  </ul>
+  <div class="model-chart-axis" aria-hidden="true">
+    <div><span>0</span><span>{{ maximum | divided_by: 2 }}</span><span>{{ maximum }}</span></div>
+  </div>
+  <p class="model-chart-note">
+    {% if chart_model %}
+      {% assign observed = chart_model.checked_at | default: site.data.open_models.checked_at %}
+      Median for selected routes at <time datetime="{{ observed }}">{{ observed | date: '%H:%M UTC, %-d %b %Y' }}</time>.
+      <a href="{{ chart_model.speed_source | escape }}">{{ chart_model.speed_credit | escape }}</a>
+    {% else %}
+      {{ metric.description | escape }}
+      <a href="{{ site.data.open_models.benchmark_source | escape }}">Amazon’s comparison</a>
+    {% endif %}
+  </p>
+</figure>
