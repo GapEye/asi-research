@@ -1,0 +1,137 @@
+.cr-evidence {
+  padding: clamp(3rem, 7vw, 7rem) 0;
+  background: #e9ede5;
+  color: #182b2b;
+  border-top: 1px solid #b5c2b6;
+  scroll-margin-top: 5.5rem;
+}
+.cr-evidence-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.8fr);
+  gap: clamp(2rem, 7vw, 7rem);
+  align-items: start;
+}
+.cr-evidence-head h2 {
+  margin: 0;
+  max-width: 11ch;
+  font: 400 clamp(2.8rem, 5vw, 4.7rem)/.99 var(--font-body);
+  letter-spacing: -.055em;
+}
+.cr-evidence-head h2 em { color: #215e53; font-weight: inherit; }
+.cr-evidence-head p {
+  max-width: 34ch;
+  margin: 1.35rem 0 0;
+  color: #42534d;
+  font: 400 1.055rem/1.6 var(--font-display);
+}
+.cr-evidence-shelf { border-top: 1px solid #afbeb1; }
+.cr-evidence-shelf:first-child { border-top: 2px solid #34574c; }
+.cr-evidence-shelf:last-child { border-bottom: 1px solid #afbeb1; }
+.cr-evidence summary {
+  display: grid;
+  align-items: center;
+  grid-template-columns: minmax(0, 1fr) auto auto;
+  cursor: pointer;
+  list-style: none;
+  -webkit-tap-highlight-color: transparent;
+}
+.cr-evidence summary::-webkit-details-marker { display: none; }
+.cr-evidence summary::after {
+  content: "";
+  width: .6rem;
+  height: .6rem;
+  justify-self: end;
+  transform: translateY(-2px) rotate(45deg);
+  border-block-end: 1.5px solid currentColor;
+  border-inline-end: 1.5px solid currentColor;
+}
+.cr-evidence details[open] > summary::after { transform: translateY(2px) rotate(225deg); }
+.cr-evidence summary:focus-visible, .cr-evidence a:focus-visible {
+  outline: 2px solid #215e53;
+  outline-offset: 3px;
+}
+.cr-evidence summary:hover { color: #215e53; }
+.cr-evidence-shelf > summary {
+  gap: 1.2rem;
+  min-height: 4.65rem;
+  padding: .65rem .5rem .65rem 0;
+  color: #182b2b;
+  font: 500 clamp(1.25rem, 2.1vw, 1.65rem)/1.2 var(--font-display);
+  letter-spacing: -.025em;
+}
+.cr-evidence-count, .cr-evidence-id {
+  color: #40574e;
+  font: 500 .8rem/1.4 var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: .02em;
+}
+.cr-evidence-records, .cr-evidence-sources {
+  margin: 0 0 1.4rem;
+  padding: 0 clamp(.8rem, 2vw, 1.4rem);
+  background: #f7f8f1;
+  border-inline-start: 2px solid #6e9181;
+}
+.cr-evidence-entry { border-bottom: 1px solid #d1dbd1; }
+.cr-evidence-entry:last-child { border-bottom: 0; }
+.cr-evidence-entry > summary {
+  min-height: 3rem;
+  padding: .66rem .2rem .66rem 0;
+  gap: .6rem;
+  color: #244039;
+  font: 500 1.015rem/1.4 var(--font-display);
+}
+.cr-evidence-entry > summary::after { grid-column: 3; width: .38rem; height: .38rem; }
+.cr-evidence-entry > summary small, .cr-evidence-publisher {
+  color: #435c51;
+  font: 450 .76rem/1.45 var(--font-mono);
+}
+.cr-evidence-entry-body {
+  padding: .35rem 0 1.3rem;
+}
+.cr-evidence-entry-body dl {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem 1.5rem;
+  margin: .15rem 0 1.1rem;
+}
+.cr-evidence-entry-body dt {
+  margin-bottom: .27rem;
+  color: #215e53;
+  font: 600 .875rem/1.35 var(--font-display);
+}
+.cr-evidence-entry-body dd, .cr-evidence-sources p {
+  margin: 0;
+  color: #2b4039;
+  font: 400 .99rem/1.5 var(--font-display);
+  overflow-wrap: anywhere;
+}
+.cr-evidence-sources { list-style: none; }
+.cr-evidence-sources li {
+  display: grid;
+  grid-template-columns: 2.55rem minmax(0, 1fr);
+  gap: .65rem;
+  padding: 1.05rem 0;
+}
+.cr-evidence-sources li + li { border-top: 1px solid #d1dbd1; }
+.cr-evidence-id { margin-top: .08rem; }
+.cr-evidence-publisher { display: block; }
+.cr-evidence-sources a {
+  display: inline-block;
+  margin: .18rem 0 .28rem;
+  color: #174f43;
+  font: 550 1.03rem/1.35 var(--font-display);
+  text-decoration-thickness: 1px;
+  text-underline-offset: .16em;
+  overflow-wrap: anywhere;
+}
+.cr-evidence-sources p { color: #495c57; }
+@media (max-width: 800px) {
+  .cr-evidence-layout { grid-template-columns: 1fr; gap: 1.5rem; }
+  .cr-evidence-head h2, .cr-evidence-head p { max-width: 43rem; }
+}
+@media (max-width: 540px) {
+  .cr-evidence-entry-body dl { grid-template-columns: 1fr; }
+  .cr-evidence-shelf > summary { min-height: 3.75rem; gap: .7rem; }
+  .cr-evidence-entry > summary { font-size: .97rem; }
+  .cr-evidence-entry > summary small { font-size: .7rem; }
+}

@@ -1,0 +1,8 @@
+{% if include.ids and include.ids.size > 0 %}
+<div class="cr-citations"><span>Sources</span>
+  {% for source_id in include.ids %}
+    {% assign cited = site.data.cyber_risk.sources | where: 'id', source_id | first %}
+    {% if cited %}<a href="{{ cited.url | escape }}" title="{{ cited.title | escape }}" aria-label="{{ cited.id | escape }}, {{ cited.publisher | escape }}, {{ cited.title | escape }}">{{ cited.id | escape }}</a>{% endif %}
+  {% endfor %}
+</div>
+{% endif %}

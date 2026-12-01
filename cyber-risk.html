@@ -1,0 +1,82 @@
+---
+layout: default
+title: Open weights, hardened systems
+description: Explore the evidence for open-weight AI in cyber offense and defense, the first 90 days after a hypothetical post-Mythos release, and how operators can test their defenses.
+permalink: /cyber-risk/
+cyber_guide: true
+---
+{% assign risk = site.data.cyber_risk %}
+<article class="cr-page">
+  <header class="cr-cover">
+    <div class="wrap">
+      <div class="cr-dateline"><span>ASI Research <span aria-hidden="true">/</span> Cybersecurity</span><time datetime="{{ risk.as_of }}">{{ risk.as_of | date: '%-d %B %Y' }}</time></div>
+      <div class="cr-hero">
+        <div class="cr-hero-copy">
+          <h1>Open weights,<br><em>hardened systems</em></h1>
+          <p>What happens when anyone can run a model more capable than Mythos 5.2? A field guide to the attacks already demonstrated, the services most likely to face disruption, and the defenses operators can test today.</p>
+          <div class="cr-actions"><a class="cr-cta" href="#attack-matrix">Explore attack &amp; defense <span aria-hidden="true">↓</span></a><a class="cr-download" href="{{ '/assets/research/open-weight-ai-cyber-risk.xlsx' | relative_url }}" download>Download workbook <span>XLSX</span></a></div>
+        </div>
+        <figure class="cr-plate">
+          <figcaption><span class="cr-micro">Observed evidence</span><h2>The V8 browser-engine test</h2><p>Trials producing an end-to-end exploit for a known flaw</p></figcaption>
+          {% include cyber-trials.html label="GLM-5.3 · open weights" count=50 %}
+          {% include cyber-trials.html label="Mythos Preview · April checkpoint" count=56 %}
+          <div class="cr-plot-key"><span><i aria-hidden="true"></i> Successful trial</span><span>1 dot = 1 trial</span></div>
+          <p class="cr-plate-note">Both models were tested on the same set of flaws. The comparison applies to April’s Mythos Preview. <a href="{{ risk.sources | where: 'id', 'R03' | map: 'url' | first | escape }}">Read the evaluation ↗</a></p>
+        </figure>
+      </div>
+    </div>
+  </header>
+
+  <nav class="cr-nav" aria-label="In this guide"><div class="wrap">
+    <a href="#scenario">90-day scenario</a><a href="#attack-matrix">Attack &amp; defense</a><a href="#readiness">System readiness</a><a href="#evidence">Models &amp; evidence</a>
+  </div></nav>
+
+  <section class="cr-section cr-scenario" id="scenario" aria-labelledby="scenario-title"><div class="wrap">
+    <div class="cr-section-intro"><h2 id="scenario-title">The first <em>90 days</em></h2>
+      <p>Assume public release on <strong>December 2, 2026</strong>, with gains in software analysis and multi-stage tasks and enough compute for both sides to use the model within days. The windows below forecast operational disruption, including protective shutdowns.</p></div>
+    {% assign headlines = 'Validate reports|Protect exposed fleets|Isolate shared services|Restore essential operations' | split: '|' %}
+    <div data-cr-timeline>
+      <nav class="cr-phase-nav" aria-label="Scenario phases">
+        {% for phase in risk.phases %}<a id="choose-{{ phase.id }}" href="#phase-{{ phase.id }}" data-cr-phase-link><span>{{ phase.label }}</span><strong>{{ headlines[forloop.index0] }}</strong></a>{% endfor %}
+      </nav>
+      {% for phase in risk.phases %}<section id="phase-{{ phase.id }}" data-cr-phase class="cr-phase" aria-labelledby="title-{{ phase.id }}">
+        <div class="cr-phase-main"><div class="cr-micro">{{ phase.dates | escape }}</div><h3 id="title-{{ phase.id }}">{{ headlines[forloop.index0] }}</h3><p>{{ phase.impact | escape }}</p></div>
+        <div class="cr-phase-detail"><h4>What to measure</h4><p>{{ phase.measure | escape }}</p><h4>What would change the forecast</h4><p>{{ phase.signals | escape }}</p>{% include cyber-citations.html ids=phase.sources %}</div>
+      </section>{% endfor %}
+    </div>
+  </div></section>
+
+  <section class="cr-section cr-matrix" id="attack-matrix" aria-labelledby="matrix-title"><div class="wrap">
+    <div class="cr-section-intro"><h2 id="matrix-title">Attack <em>&amp; defense</em></h2><p>Compare {{ risk.attacks | size }} attack classes across four capability levels. April’s Mythos Preview is a measured reference on specific tasks. A broad open-weight lead over November’s Mythos 5.2 is a scenario.</p></div>
+    <div data-cr-matrix>
+      <div class="cr-search" hidden><label for="cr-attack-search">Find an attack class</label><input type="search" id="cr-attack-search" placeholder="Search by name or control" aria-controls="cr-attacks"><span aria-live="polite" data-cr-results></span></div>
+      <div id="cr-attacks">
+        {% assign patch_row = risk.attacks | where: 'id', 'known-vulnerabilities-and-the-vendor-patch-gap' | first %}
+        {% if patch_row %}{% include cyber-attack.html item=patch_row open=true %}{% endif %}
+        {% for attack in risk.attacks %}{% unless attack.id == patch_row.id %}{% include cyber-attack.html item=attack %}{% endunless %}{% endfor %}
+      </div>
+    </div>
+  </div></section>
+
+  <section class="cr-section cr-readiness" id="readiness" aria-labelledby="readiness-title"><div class="wrap">
+    <div class="cr-section-intro"><h2 id="readiness-title">System <em>readiness</em></h2><p>For each hardened system, find the likely disruption window, who can act before release, and the evidence that shows a defense worked.</p></div>
+    <div data-cr-systems>
+      <div class="cr-picker" hidden><label for="cr-system-choice">Choose a system</label><select id="cr-system-choice" aria-controls="cr-system-panels">{% for system in risk.systems %}<option value="system-{{ system.id }}">{{ system.label | escape }}</option>{% endfor %}</select></div>
+      <div id="cr-system-panels">{% for system in risk.systems %}
+      <section class="cr-system" data-cr-system id="system-{{ system.id }}">
+        <header><div class="cr-micro">{{ system.window | escape }} <span>/</span> {{ system.dates | escape }}</div><h3>{{ system.label | escape }}</h3><p>{{ system.impact | escape }}</p></header>
+        <div class="cr-system-steps">
+          <div><h4>Before release</h4><strong>{{ system.owner | escape }}</strong><p>{{ system.action | escape }}</p></div>
+          <div><h4>Verification exercise</h4><p>{{ system.test | escape }}</p></div>
+          <div><h4>Pass condition</h4><p>{{ system.pass | escape }}</p></div>
+        </div>{% include cyber-citations.html ids=system.sources %}
+      </section>{% endfor %}</div>
+    </div>
+    <div class="cr-priorities"><h3>Which defenses come first?</h3><div>
+      {% for priority in risk.priorities %}<details><summary><span>{{ priority.label | escape }}</span><small>{{ priority.timing | escape }}</small></summary><div class="cr-priority-body"><p>{{ priority.owner_outcome | escape }}</p><dl>
+        <dt>Use the model for</dt><dd>{{ priority.model_work | escape }}</dd><dt>Independent control</dt><dd>{{ priority.control | escape }}</dd><dt>Verification</dt><dd>{{ priority.test | escape }}</dd><dt>Residual risk</dt><dd>{{ priority.residual | escape }}</dd></dl>{% include cyber-citations.html ids=priority.sources %}</div></details>{% endfor %}
+    </div></div>
+  </div></section>
+  {% include cyber-evidence.html %}
+</article>
+<script src="{{ '/assets/js/cyber-risk.js' | relative_url }}" defer></script>

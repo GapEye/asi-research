@@ -1,0 +1,4 @@
+<div class="cr-plot-row">
+  <div class="cr-plot-label"><span>{{ include.label }}</span><strong>{{ include.count }} <small>/ 410</small></strong></div>
+  <div class="cr-dotmap" aria-hidden="true" style="--extra: {{ include.count | minus: 41 | times: 100.0 | divided_by: 41 }}%"></div>
+</div>

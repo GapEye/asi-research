@@ -1,0 +1,77 @@
+<section class="cr-evidence" id="evidence" aria-labelledby="cr-evidence-heading">
+  <div class="wrap cr-evidence-layout">
+    <header class="cr-evidence-head">
+      <h2 id="cr-evidence-heading">Models, studies <em>and sources</em></h2>
+      <p>April’s Mythos Preview and November’s Mythos 5.2 are separate reference points. Each study records the version tested, its starting conditions and the limits of its findings.</p>
+    </header>
+    <div class="cr-evidence-shelves">
+      {% assign collections = "models,evaluations,cases,levels,forecast" | split: "," %}
+      {% for collection_key in collections %}
+        {% assign entries = risk[collection_key] %}
+        {% case collection_key %}
+          {% when 'models' %}
+            {% assign group_label = "Model catalog" %}
+            {% assign fields = "license|Weight access and license;evidence|Available evidence;offense|Offensive implications;defense|Defensive uses and limits" %}
+          {% when 'evaluations' %}
+            {% assign group_label = "Capability evaluations" %}
+            {% assign fields = "setting|Test conditions;result|Measured result;implication|Implications for defenders;limit|Limits of the evaluation" %}
+          {% when 'cases' %}
+            {% assign group_label = "Incidents and defensive studies" %}
+            {% assign fields = "outcome|Observed outcome;actor|Model or actor;control|Control or response;limit|Limits of the evidence" %}
+          {% when 'levels' %}
+            {% assign group_label = "Capability levels and assumptions" %}
+            {% assign fields = "setting|Models or setting;evidence|Evidence and assumptions;use|How to apply it" %}
+          {% when 'forecast' %}
+            {% assign group_label = "Longer-term outlook" %}
+            {% assign fields = "disruption|Expected disruption;hardening|Effect of hardening;signals|Evidence that would change the forecast;confidence|Confidence and basis" %}
+        {% endcase %}
+        {% assign field_list = fields | split: ";" %}
+        <details class="cr-evidence-shelf" id="evidence-{{ collection_key }}">
+          <summary>
+            <span>{{ group_label }}</span><span class="cr-evidence-count">{{ entries | size }} <span class="visually-hidden">entries</span></span>
+          </summary>
+          <div class="cr-evidence-records">
+            {% for item in entries %}
+              <details class="cr-evidence-entry" id="evidence-{{ collection_key }}-{{ item.id | escape }}">
+                <summary>
+                  <span>{{ item.label | remove_first: 'Announced family, ' | escape }}</span>
+                  {% if collection_key == 'models' %}<small>{{ item.status | escape }}</small>{% endif %}
+                </summary>
+                <div class="cr-evidence-entry-body">
+                  <dl>
+                    {% if collection_key == 'models' %}
+                      <div><dt>Level on cited tasks</dt><dd>{{ item.level | escape }}</dd></div>
+                    {% endif %}
+                    {% for field in field_list %}
+                      {% assign pair = field | split: "|" %}
+                      {% assign field_key = pair | first %}
+                      <div><dt>{{ pair | last }}</dt><dd>{{ item[field_key] | escape }}</dd></div>
+                    {% endfor %}
+                  </dl>
+                  {% include cyber-citations.html ids=item.sources %}
+                </div>
+              </details>
+            {% endfor %}
+          </div>
+        </details>
+      {% endfor %}
+      <details class="cr-evidence-shelf" id="primary-sources">
+        <summary>
+          <span>Primary sources</span><span class="cr-evidence-count">{{ risk.sources | size }} <span class="visually-hidden">sources</span></span>
+        </summary>
+        <ul class="cr-evidence-sources">
+          {% for source in risk.sources %}
+            <li id="evidence-source-{{ source.id | escape }}">
+              <span class="cr-evidence-id">{{ source.id | escape }}</span>
+              <div>
+                <span class="cr-evidence-publisher">{{ source.publisher | escape }}</span>
+                <a href="{{ source.url | escape }}">{{ source.title | escape }}</a>
+                <p>{{ source.scope | escape }}</p>
+              </div>
+            </li>
+          {% endfor %}
+        </ul>
+      </details>
+    </div>
+  </div>
+</section>

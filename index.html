@@ -15,7 +15,10 @@ model_guide: true
       <div>
         {% assign kimi_rates = featured_model.speeds | map: 'value' | sort %}
         <p>Kimi K3.1 Pro delivered {{ kimi_rates | first }} to {{ kimi_rates | last }} output tokens per second across the providers shown. Compare it with Amazon Ergo and other open-weight models on coding and automation tasks.</p>
-        <a class="button model-primary" href="{{ '/open-models/' | relative_url }}">Explore the open-model guide</a>
+        <div class="model-guide-links">
+          <a class="button model-primary" href="{{ '/open-models/' | relative_url }}">Explore the open-model guide</a>
+          <a class="model-text-link" href="{{ '/cyber-risk/' | relative_url }}">Open weights and cyber defense →</a>
+        </div>
       </div>
     </div>
     <div class="model-chart-grid">

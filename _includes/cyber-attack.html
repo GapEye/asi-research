@@ -1,0 +1,14 @@
+<details class="cr-attack" id="attack-{{ include.item.id }}"{% if include.open %} open{% endif %}>
+  <summary><span>{{ include.item.label | escape }}</span></summary>
+  <div class="cr-attack-body">
+    <div class="cr-level-grid">
+      {% assign level_keys = 'l1,l2,l3,l4' | split: ',' %}
+      {% assign level_titles = 'Human assistance|Bounded cyber tasks|April Preview overlap|Beyond 5.2 scenario' | split: '|' %}
+      {% for key in level_keys %}<div class="cr-level{% if key == 'l4' %} cr-projection{% endif %}">
+        <h4><span>{{ key | upcase }}</span> {{ level_titles[forloop.index0] }}</h4><p>{{ include.item[key] | escape }}</p>
+      </div>{% endfor %}
+    </div>
+    <div class="cr-defense-pair"><div><h4>How the model helps defend</h4><p>{{ include.item.defense | escape }}</p></div><div><h4>What prevents or limits harm</h4><p>{{ include.item.control | escape }}</p></div></div>
+    {% include cyber-citations.html ids=include.item.sources %}
+  </div>
+</details>
