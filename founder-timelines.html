@@ -1,0 +1,105 @@
+---
+layout: default
+title: One founder and an agent swarm — two business timelines
+description: Follow a reusable moving-crate rental and a print-proof SaaS from customer interviews and incorporation to launch and weekly operations. Each worked timeline shows the founder’s work, agent assignments, and decisions.
+permalink: /agent-swarms/founder-timelines/
+swarm_guide: true
+founder_timelines: true
+cases:
+  - {id: physical, data: founder_crates, label: Crate rental, type: Physical business}
+  - {id: saas, data: founder_proofs, label: Proof software, type: SaaS company}
+phase_names:
+  idea: Ideation
+  formation: Incorporation
+  build: Development
+  pilot: Pilot
+  launch: Release
+  operate: Management
+---
+<article class="swarm-guide founder-guide">
+  <header class="swarm-guide-head founder-head">
+    <div class="wrap">
+      <div class="swarm-mast"><a href="{{ '/agent-swarms/' | relative_url }}">Agent swarms <b>/</b> Worked examples</a><time datetime="2026-12-02">02 December 2026</time></div>
+      <div class="founder-spread">
+        <div class="founder-intro">
+          <h1>One founder and <em>an agent swarm</em></h1>
+          <p>One founder rents moving crates to local offices. Another sells proof-approval software to print shops. Follow each from the first customer interview through launch and the weekly decisions about which customers one person can serve.</p>
+          <p class="founder-assumptions">Both businesses are fictional. Weeks, prices and customer counts are worked assumptions. Each founder advances when the evidence supports the next step.</p>
+          <nav class="founder-picks" aria-label="Choose a business timeline">
+            <a href="#physical">Read the crate rental timeline</a>
+            <a href="#saas">Read the SaaS timeline</a>
+          </nav>
+        </div>
+        <figure class="launch-calendar" id="calendar" aria-labelledby="calendar-title">
+          <figcaption id="calendar-title">The first twelve weeks</figcaption>
+          <table>
+            <thead><tr><th scope="col">Phase</th>{% for example in page.cases %}<th scope="col" class="calendar-head-{{ example.id }}">{{ example.label }}</th>{% endfor %}</tr></thead>
+            <tbody>
+              {% for phase in site.data.founder_crates.phases %}
+              {% assign phase_index = forloop.index0 %}
+              <tr>
+                <th scope="row">{{ page.phase_names[phase.id] }}</th>
+                {% for example in page.cases %}
+                  {% assign business = site.data[example.data] %}
+                  {% assign step = business.phases[phase_index] %}
+                  <td><a class="calendar-link calendar-{{ example.id }}" href="#{{ example.id }}-{{ step.id }}" aria-label="{{ example.label }}, {{ page.phase_names[step.id] }}, {{ step.week | escape }}">
+                    <span>{{ step.start }}{% if step.start != step.end %}–{{ step.end }}{% endif %}{% if step.id == 'operate' %}+{% endif %}</span>
+                    <span class="calendar-track" aria-hidden="true"><i style="grid-column: {{ step.start }} / {{ step.end | plus: 1 }}"></i></span>
+                  </a></td>
+                {% endfor %}
+              </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+          <p>Choose a week range to open that phase. Management continues beyond week 12.</p>
+        </figure>
+      </div>
+    </div>
+  </header>
+
+  {% for example in page.cases %}
+    {% assign business = site.data[example.data] %}
+    <section class="founder-case case-{{ example.id }}" id="{{ example.id }}" aria-labelledby="{{ example.id }}-title">
+      <div class="wrap">
+        <header class="case-overview">
+          <div>
+            <p class="chapter-kicker">{{ example.type }}</p>
+            <h2 id="{{ example.id }}-title">{{ business.title | escape }}</h2>
+            <p class="case-summary">{{ business.summary | escape }}</p>
+          </div>
+          <aside class="case-constraint"><h3>What limits capacity?</h3><p>{{ business.operating_constraint | escape }}</p></aside>
+        </header>
+        <ol class="founder-steps">
+          {% for step in business.phases %}
+          <li id="{{ example.id }}-{{ step.id }}">
+            <div class="step-marker"><span class="step-week">{{ step.week | escape }}</span><span>{{ page.phase_names[step.id] }}</span></div>
+            <div class="step-body">
+              <h3>{{ step.title | escape }}</h3>
+              <dl>
+                <dt>Founder</dt><dd>{{ step.founder | escape }}</dd>
+                <dt>Agent work</dt><dd>{{ step.agents | escape }}</dd>
+                <dt class="step-decision">Decision</dt><dd class="step-decision">{{ step.decision | escape }}</dd>
+              </dl>
+            </div>
+          </li>
+          {% endfor %}
+        </ol>
+        <div class="case-notes">
+          <section><p class="chapter-kicker">Worked numbers</p><h3>{{ business.economics_title | escape }}</h3><p>{{ business.economics | escape }}</p></section>
+          <section><p class="chapter-kicker">Sample agent assignment</p><h3>{{ business.brief_title | escape }}</h3><blockquote>{{ business.brief | escape }}</blockquote></section>
+        </div>
+        <nav class="case-next" aria-label="After the {{ example.label | downcase }} timeline"><a href="#calendar">Compare the launch calendar</a>{% if example.id == 'physical' %}<a href="#saas">Continue to the SaaS timeline</a>{% else %}<a href="#formation-notes">Read the formation notes</a>{% endif %}</nav>
+      </div>
+    </section>
+  {% endfor %}
+
+  <section class="formation-notes" id="formation-notes" aria-labelledby="formation-title">
+    <div class="wrap">
+      <p class="chapter-kicker">Formation notes</p>
+      <h2 id="formation-title">Why the paperwork looks similar</h2>
+      <p>Both examples assume one owner forming an Oregon business corporation. An agent can assemble a draft with the proposed corporate name, registered agent and authorized shares. The founder confirms those choices, signs and files the articles, and applies for an EIN after the state forms the corporation. The renewal calendar follows the anniversary of the original filing. <a href="https://sos.oregon.gov/business/register/pages/articles-of-incorporation-form-instructions.aspx">Oregon articles instructions</a>, <a href="https://www.irs.gov/businesses/small-businesses-self-employed/get-an-employer-identification-number">IRS EIN application</a> and <a href="https://sos.oregon.gov/business/Pages/obr-annual-report-renewal.aspx">Oregon annual report</a>.</p>
+      <p>The location and activity determine which other checks belong on the founder’s list. For the rental, the storage site, van parking and delivery area are concrete facts to take to the relevant city or county. <a href="https://sos.oregon.gov/business/information-center/Pages/check-state-license-requirements.aspx">Oregon licensing and zoning guidance</a>.</p>
+      <p><a href="{{ '/agent-swarms/#company' | relative_url }}">Return to the company operations guide</a></p>
+    </div>
+  </section>
+</article>

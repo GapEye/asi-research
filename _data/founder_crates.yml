@@ -1,0 +1,78 @@
+title: Office moving-crate rentals
+summary: >-
+  Jo owns a van and knows office managers who buy boxes for moves. The offer is simple. Jo drops twenty empty crates at the old office and collects the empties from the new one seven days later. The customer arranges the move.
+operating_constraint: >-
+  With 48 crates, the founder can serve two 20-crate bookings at once and hold eight clean spares. Both trips need space on the calendar.
+economics_title: What one rental pays for
+economics: >-
+  At an illustrative $140 per booking, allow $22 for mileage and van wear across both trips, $8 for cleaning supplies, $10 for crate loss and damage, and $60 for two founder hours at $30 each. That leaves $40 toward storage, insurance, equipment and other overhead. One extra hour at a loading dock cuts the remainder to $10. Update these allowances from pilot records.
+brief_title: The evening dispatch brief
+brief: >-
+  “Use tomorrow’s bookings, today’s crate scans and the building access notes. For each stop, return the booking ID, confirmed window, available crate IDs and latest departure time. Flag conflicting windows or an unconfirmed loading dock. Leave those stops for me to resolve before I send confirmations.”
+phases:
+  - id: idea
+    week: Week 1
+    start: 1
+    end: 1
+    title: Find two moves with dates
+    founder: >-
+      Interview eight office managers and local movers about their last move. Ask who ordered boxes, what disposal cost, and who can admit a driver at each building. Offer a seven-day, 20-crate trial at $140 within one delivery zone.
+    agents: >-
+      A research agent prepares interview questions. A second agent extracts the move date, buyer, quoted price and access conditions into a demand sheet. Flag guesses for follow-up.
+    decision: >-
+      Look for two managers willing to pencil in a specific move at the quoted price. If both need weekend service the founder cannot cover, test different hours before purchasing crates.
+  - id: formation
+    week: Week 2
+    start: 2
+    end: 2
+    title: Form the company and check the route
+    founder: >-
+      Choose an Oregon business corporation for this example. Review and file its formation documents, arrange banking and bookkeeping, and confirm with the insurer that the van and rental activity are covered. Check the proposed storage location and local requirements.
+    agents: >-
+      One agent gathers filing links and open questions. Another organizes supplier and insurance quotes and drafts rental terms covering access, late pickup and missing crates. The founder checks the terms and signs the agreements.
+    decision: >-
+      Authorize the pilot purchase once registration is confirmed, storage and coverage are in place, and the quote fits the founder’s cash budget. Keep tentative bookings uncharged while any of those questions remains open.
+  - id: build
+    week: Weeks 3–4
+    start: 3
+    end: 4
+    title: Rehearse a booking from both ends
+    founder: >-
+      Label all 48 crates, load a set of twenty into the van, and time a round trip through the delivery zone. Practice counting, cleaning and inspecting returns. Photograph the usable space inside one crate.
+    agents: >-
+      A builder creates a booking form and crate ledger. A tester submits overlapping requests and a return with three missing crates. A dispatch agent turns the accepted booking into a manifest with both addresses, access contacts and reserved pickup time.
+    decision: >-
+      Open the pilot calendar when a third overlapping booking is refused and a returned crate becomes available only after inspection. Compare the rehearsal time with the two hours allowed in the price.
+  - id: pilot
+    week: Weeks 5–6
+    start: 5
+    end: 6
+    title: Deliver the first twenty crates
+    founder: >-
+      Deliver the first paid pilot and record time at each stop. At the seven-day pickup in week six, the new office’s dock is locked. Call the building manager, agree a new window, and keep the crates assigned to that customer until collected.
+    agents: >-
+      Dispatch flags bookings that depend on those crate IDs. The service agent drafts the revised pickup confirmation. Once the founder scans the return, the bookkeeping agent updates the job cost with the extra driving and waiting time.
+    decision: >-
+      Compare the paid invoice, actual minutes and final count. Before releasing more dates, require a named contact at each dock and test a delayed pickup against the next promised delivery.
+  - id: launch
+    week: Week 6
+    start: 6
+    end: 6
+    title: Release two booking slots
+    founder: >-
+      Publish the price, delivery zone, booking length and pickup conditions. Recontact the second interview prospect and give local movers a referral link they can share with office managers. Personally confirm both access windows on the first public bookings.
+    agents: >-
+      One agent drafts the booking page. Another matches referrals to move dates and flags routes exceeding the day’s driving time. The founder approves each quote against the physical count and calendar.
+    decision: >-
+      Confirm up to two simultaneous bookings only if eight clean spares remain and both pickups fit. Offer the next available window when either limit binds.
+  - id: operate
+    week: Weeks 7–12 and ongoing
+    start: 7
+    end: 12
+    title: Decide whether a second route pays
+    founder: >-
+      Check tomorrow’s manifest each evening. Each Friday reconcile the shelf count and bank receipts, settle damage disputes, and review which referrals led to paid moves. Reserve a block for cleaning before opening the following week’s slots.
+    agents: >-
+      Dispatch prepares the next day’s exceptions. A bookkeeping agent joins each paid invoice to its two trip logs. A sales agent groups turned-away inquiries by neighborhood, requested date and price to locate demand for another route.
+    decision: >-
+      Expand only after four consecutive weeks cover founder time and allocated overhead, and dated requests would fill another route. If waiting time keeps erasing the margin, tighten the zone or change the pickup terms first.

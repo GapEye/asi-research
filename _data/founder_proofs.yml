@@ -1,0 +1,125 @@
+title: Proof approval for print shops
+summary: >-
+  Mara prepared artwork for print before becoming a developer. Her buyer is the shop owner
+  standing at the press asking which revision the customer approved.
+operating_constraint: >-
+  Mara has four hours a month for support in the initial budget. Every shop that
+  needs her to reconcile a printed receipt with the artwork takes time away from
+  onboarding the next shop. The press operator still decides when to run the job.
+economics_title: What eight subscriptions pay for
+economics: >-
+  In an illustrative month, eight shops paying $49 bring in $392. Allow $72 for hosting,
+  storage, email, payment fees and agent calls, plus four hours of founder support
+  valued at $35 an hour. That leaves $180 toward development, sales and other overhead.
+  If support climbs to ten hours for the same eight shops, the balance falls to −$30.
+brief_title: A test the founder can run at the counter
+brief: >-
+  “Use the two sample flyers on staging. Open revision 1 as the customer and leave
+  the tab open. As the shop, publish revision 2. Go back to the first tab and try to
+  approve. Return the job history and the receipt count. Pass if the attempt creates
+  no approval receipt, revision 2 still awaits a decision, and the old tab explains
+  how to get the current proof.”
+phases:
+  - id: idea
+    start: 1
+    end: 2
+    week: Weeks 1–2
+    title: Watch a proof go to press
+    founder: >-
+      Mara visits six independent shops and asks each owner to reconstruct the last
+      revision that nearly went to press by mistake. She sketches their actual
+      sequence on paper and asks to watch the next approval at the counter.
+    agents: >-
+      One worker maps handoffs from de-identified notes. A second links each problem
+      to a quotation. A prototyping agent turns the best-supported case into three
+      screens for the next visit.
+    decision: >-
+      Proceed if three shops can show a recent version mix-up and two agree to try
+      the prototype on a job. If owners mostly struggle to obtain usable artwork,
+      return to interviews before building an approval product.
+  - id: formation
+    start: 3
+    end: 3
+    week: Week 3
+    title: Prepare for customer artwork
+    founder: >-
+      Mara chooses an Oregon business corporation for this scenario, reviews and
+      submits its formation paperwork, and sets up separate banking. She agrees
+      with the two pilot owners on who may upload customer artwork, how it will be
+      removed, and who handles a support request.
+    agents: >-
+      A research worker gathers official filing instructions. An operations worker
+      drafts the recordkeeping checklist and pilot terms. A reviewer marks where
+      upload and deletion need to be tested before the founder accepts artwork.
+    decision: >-
+      Reserve two pilot places once the founder has the filing confirmation and signed
+      agreements. Use sample flyers for demonstrations until the founder verifies
+      the promised file controls in a working build.
+  - id: build
+    start: 4
+    end: 6
+    week: Weeks 4–6
+    title: Build the smallest approval receipt
+    founder: >-
+      Specify the shop, job, version, approver and time on each receipt. A replacement
+      needs a fresh decision. Mara owns the data model and merges the changes into
+      a staging release.
+    agents: >-
+      Give one worker the upload screen, another the decision and receipt flow,
+      and a third the acceptance tests. They share two fictional shops and two flyer
+      revisions. Each returns a patch and a test the founder can replay.
+    decision: >-
+      Start real-job testing when a customer can approve the current version on a
+      phone, an old open tab cannot approve a replacement, one shop cannot retrieve
+      another’s artwork, and deleting a sample job removes its files as promised.
+  - id: pilot
+    start: 7
+    end: 8
+    week: Weeks 7–8
+    title: Follow the receipt onto the shop floor
+    founder: >-
+      Watch both owners run ten jobs between them. An operator prints a receipt for
+      the press and discovers the PDF omits the revision number visible on screen.
+    agents: >-
+      One worker reproduces the mismatch with the sample flyer. Another restores the
+      version to the download. A third compares the PDF, screen and job history
+      across revisions.
+    decision: >-
+      Resume the pilot after both operators can match the printed receipt to the
+      approved file. Ask each owner to buy the first month at $49. If neither will
+      pay, investigate what they still accomplish more easily by email.
+  - id: launch
+    start: 9
+    end: 9
+    week: Week 9
+    title: Sell the first month
+    founder: >-
+      With a pilot owner's permission, demonstrate the corrected receipt to five
+      shops they introduce. Publish the $49 monthly plan and help the first
+      subscribers send one real proof, from upload through the customer’s decision.
+    agents: >-
+      A writing worker drafts the demo from sample artwork. A billing worker
+      runs a test signup and cancellation. An analytics worker counts shops whose
+      first real proof receives a decision within seven days of signup.
+    decision: >-
+      Invite the next group if at least three of the first five subscribing shops
+      reach that first decision within seven days. Call the shops that stalled and
+      watch where they stop before widening outreach.
+  - id: operate
+    start: 10
+    end: 12
+    week: Weeks 10–12 and ongoing
+    title: Check who comes back for the next job
+    founder: >-
+      On Mondays, inspect first approvals and repeat jobs. Call a shop that activated
+      but returned to email. Reserve an afternoon for the issue that cost operators
+      the most time.
+    agents: >-
+      Overnight, group support cases by workflow step and attach a reproducible
+      example. Each week, reconcile subscription records with invoices and list
+      cancellations separately from paying shops with no recent jobs. Mara handles
+      refunds and messages to customers.
+    decision: >-
+      After week twelve, follow the first eight subscribers until each has had a full month. If six are still
+      paying but only three used the product for a second job, interview the other
+      paying shops before buying more leads.
