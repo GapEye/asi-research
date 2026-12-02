@@ -1,0 +1,39 @@
+{% assign swarm_url = '/agent-swarms/' | relative_url %}
+<section class="swarm-cover" aria-labelledby="swarm-cover-title">
+  <div class="wrap">
+    <div class="swarm-mast"><span>ASI Research <b>/</b> Field guide</span><time datetime="2026-12-02">02 December 2026</time></div>
+    <div class="swarm-spread">
+      <div class="swarm-cover-copy">
+        <h1 id="swarm-cover-title">Agent <em>swarms</em></h1>
+        <p>Four agents can ship a patch. What changes when one developer has a hundred? A field guide to dividing the work, reviewing the results, and running a company with agents.</p>
+        <div class="swarm-actions"><a class="button swarm-primary" href="{{ swarm_url }}">Read the field guide</a><a href="{{ swarm_url }}#local">Four-Spark setup</a></div>
+      </div>
+      <figure class="swarm-plate">
+        <div class="swarm-plate-head"><span>Dispatch topology</span><b>101 agents</b></div>
+        <svg class="swarm-radial" viewBox="0 0 460 320" aria-hidden="true" focusable="false">
+          <defs>
+            <g id="swarm-branch">
+              <path class="radial-trunk" d="M0 -8V-70"/>
+              <g class="radial-twig">
+                <path d="M0 -70L-13 -92L-26 -105 M-13 -92L-15 -115 M-13 -92L-31 -126 M0 -70V-99L-5 -129 M0 -99V-144 M0 -99L6 -134 M0 -70L14 -94L18 -109 M14 -94L30 -120 M14 -94L17 -139"/>
+              </g>
+              <g class="radial-worker"><circle cx="-26" cy="-105" r="3"/><circle cx="-15" cy="-115" r="3"/><circle cx="-31" cy="-126" r="3"/><circle cx="-5" cy="-129" r="3"/><circle cy="-144" r="3"/><circle cx="6" cy="-134" r="3"/><circle cx="18" cy="-109" r="3"/><circle cx="30" cy="-120" r="3"/><circle cx="17" cy="-139" r="3"/></g>
+              <rect class="radial-lead" x="-4.8" y="-74.8" width="9.6" height="9.6"/>
+            </g>
+          </defs>
+          <g transform="translate(230 160)">
+            <g class="radial-rings"><circle r="144"/><circle r="70"/><path d="M-220 0H220M0 -160V160"/></g>
+            {% for spoke in (0..9) %}<use href="#swarm-branch" transform="rotate({{ spoke | times: 36 | plus: 9 }})"/>{% endfor %}
+            <rect class="radial-center" x="-7" y="-7" width="14" height="14" transform="rotate(45)"/>
+          </g>
+        </svg>
+        <figcaption><span><i class="key-dispatch"></i>1 dispatcher</span><span><i class="key-lead"></i>10 leads</span><span><i class="key-worker"></i>90 workers</span></figcaption>
+      </figure>
+    </div>
+    <nav class="swarm-scales" aria-label="Choose a team size">
+      <a href="{{ swarm_url }}#four-agents"><strong>4</strong><span>One lead, three assignments</span></a>
+      <a href="{{ swarm_url }}#ten-agents"><strong>10</strong><span>Parallel changes, shared tests</span></a>
+      <a href="{{ swarm_url }}#hundred-agents"><strong>100<span>+</span></strong><span>Teams with a common contract</span></a>
+    </nav>
+  </div>
+</section>

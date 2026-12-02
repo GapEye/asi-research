@@ -1,0 +1,91 @@
+<section class="guide-chapter" id="evidence" aria-labelledby="evidence-title">
+  <p class="chapter-kicker">Research findings</p>
+  <h2 id="evidence-title">When does a team earn its overhead?</h2>
+  <p>Consider two assignments. Finding every client that calls an old API can start in several repositories at once. Deciding how that API should handle a missing record may require a chain of decisions, each depending on the last. An extra context window buys coverage in the first assignment. In the second, each handoff creates another chance to lose the reason for an earlier decision.</p>
+  <p>This study draws on a controlled comparison, a dataset of execution traces, and three first-hand engineering reports. The comparison puts a number on the effect of changing the team structure. The traces and reports help explain why a run succeeded or stalled. The operating plans below are proposals drawn from that evidence.</p>
+
+  <h3>The same architecture can move a score in either direction</h3>
+  <p>Kim and colleagues compared five architectures across six benchmarks and three model families. Across 260 configurations, they standardized the tools, prompts, and compute budget. The table compares the single agent with a coordinator that assigns work to other agents. Each row uses the authors’ mean score, expressed on a 0–100 scale. Compare scores <em>within</em> a row, since the benchmarks grade different tasks. <a href="https://arxiv.org/html/2512.08296v3">Kim et al., revised scaling study, §4.2</a>.</p>
+  <div class="guide-table-wrap">
+    <table>
+      <caption>Benchmark scores under a matched budget</caption>
+      <thead>
+        <tr><th scope="col">Task</th><th scope="col">One agent</th><th scope="col">Coordinated team</th><th scope="col">Change in points</th></tr>
+      </thead>
+      <tbody>
+        <tr><th scope="row">Finance Agent · evidence from filings</th><td>34.9</td><td>63.1</td><td>+28.2</td></tr>
+        <tr><th scope="row">SWE-bench Verified · repository issues</th><td>52.2</td><td>50.6</td><td>−1.6</td></tr>
+        <tr><th scope="row">PlanCraft · sequential planning</th><td>56.8</td><td>28.2</td><td>−28.6</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>In Finance Agent, one worker could gather filings while another examined operating conditions. In PlanCraft, agents had to track the same changing inventory. The study’s exploratory team-size trials reached nine agents. The case for a hundred-worker design therefore needs different evidence. <a href="https://arxiv.org/html/2512.08296v3">Scaling study, experimental results and limitations</a>.</p>
+
+  <h3>What the field reports add</h3>
+  <ul>
+    <li><strong>Research rewards breadth, at a cost.</strong> On Anthropic’s internal research evaluation, an Opus 4 lead with Sonnet 4 workers outperformed a single Opus 4 by 90.2%. The authors separately report that multi-agent runs typically consumed about 15 times the tokens of ordinary chats. The score and the token figure use different baselines, so they cannot yield a cost-per-improvement estimate. <a href="https://www.anthropic.com/research/multi-agent-research-system">Anthropic’s research system</a>.</li>
+    <li><strong>The right test can create parallel work.</strong> In Anthropic’s 16-agent C compiler experiment, workers trying to build Linux kept hitting the same first failure. The experimenter used GCC to compile selected files and the new compiler to compile the rest. Workers could then isolate different failing inputs. Designing that comparison changed what the team could accomplish. <a href="https://www.anthropic.com/research/building-c-compiler">Compiler experiment and test harness</a>.</li>
+    <li><strong>Hundreds of workers can contribute to one project.</strong> Cursor reports running hundreds on a browser prototype. A shared coordination file caused workers to wait on locks in early trials. Planners later divided the repository into assignments and workers concentrated on individual changes. This demonstrates feasibility under that harness. Estimating the return on the hundredth worker would require a matched smaller-team run. <a href="https://cursor.com/blog/scaling-agents">Cursor’s account of long-running agents</a>.</li>
+    <li><strong>A successful handoff includes a way to reject the result.</strong> Cemri and colleagues published more than 1,600 traces across seven frameworks. Their analysis identified 14 ways systems failed, including failures of specification, coordination, and verification. In a migration, record a runnable compatibility check alongside each patch so the next worker can detect an incomplete change. <a href="https://proceedings.neurips.cc/paper_files/paper/2025/hash/b1041e52d3be19f0a9bc491657488e4a-Abstract-Datasets_and_Benchmarks_Track.html">MAST failure taxonomy, NeurIPS 2025</a>.</li>
+  </ul>
+</section>
+
+<section class="guide-chapter" id="coordination" aria-labelledby="coordination-title">
+  <p class="chapter-kicker">Team design</p>
+  <h2 id="coordination-title">One migration at three scales</h2>
+  <p>Suppose an API is replacing numbered pages with continuation tokens. The job is to migrate its clients while preserving every record and the order in which users see them. During rollout, a new client must still use numbered pages with an older server. A fixed dataset with empty, single-page, and multipage cases gives each worker an acceptance test. The examples count agent roles, including coordinators. Several roles can take turns using the same model endpoint.</p>
+
+  <h3 id="four-agents">4 agents · one lead and three assignments</h3>
+  <p>The lead fixes the contract for the last page and owns the final merge. A builder updates one client. A test author prepares the fixture and expected record IDs. A compatibility reviewer checks callers that resume midway through a list. All three can begin once the contract is frozen. The builder and test author work in separate paths. The reviewer returns the first client version that breaks or a passing compatibility run. The lead runs the combined change against both server versions and brings any product decision to the developer.</p>
+
+  <h3 id="ten-agents">10 agents · six client owners, a shared test suite</h3>
+  <p>Use one lead, six workers with one client each, two reviewers, and one integrator. One reviewer maintains cross-client fixtures. The other exercises old-client/new-server and new-client/old-server combinations. The integrator owns shared SDK changes and runs the combined suite. If three clients need the same fix, their workers link the same SDK ticket and move on to independent tasks. Merge one client first so a mistaken interpretation of the contract surfaces before six patches repeat it.</p>
+
+  <h3 id="hundred-agents">100+ agents · distribute independent batches</h3>
+  <p>For an estate of hundreds of client repositories, a possible roster is one dispatcher, ten leads, and nine workers per lead, for 101 roles. Give each group a disjoint set of repositories with a common owner or SDK. Within a group, eight workers can prepare migrations while the ninth investigates rejected patches and samples passing ones. Automated checks run on every patch. The dispatcher starts each group with a representative client and admits further batches as reviews clear. A group sends the dispatcher accepted artifact IDs, unresolved exceptions, and proposed contract changes. Routine progress stays in the task record.</p>
+  <p>A hundred agents offer little extra capacity while one person is deciding how tokens expire. Pause only the affected groups, resolve that decision once, and version the contract before resuming. If review or model serving is saturated, keep the remaining work queued. Paying for idle roles or filling a review inbox faster adds no accepted migrations.</p>
+
+  <h3>Decide who needs direct contact</h3>
+  <figure class="routing-figure">
+    <div class="routing-comparison">
+      {% assign xs = '90,128,152,152,128,90,52,28,28,52' | split: ',' %}
+      {% assign ys = '12,24,57,97,130,142,130,97,57,24' | split: ',' %}
+      {% assign modes = 'peer,hub' | split: ',' %}
+      {% for mode in modes %}
+      <div class="routing-case">
+        <svg viewBox="8 0 164 156" aria-hidden="true" focusable="false">
+          {% for x in xs %}
+          {% assign i = forloop.index0 %}
+          {% for target in xs %}
+            {% assign j = forloop.index0 %}
+            {% if j > i %}
+              {% if mode == 'peer' or i == 0 %}
+                <line x1="{{ x }}" y1="{{ ys[i] }}" x2="{{ target }}" y2="{{ ys[j] }}"/>
+              {% endif %}
+            {% endif %}
+          {% endfor %}
+          {% endfor %}
+          {% for x in xs %}
+            {% if forloop.first and mode == 'hub' %}<rect x="85" y="7" width="10" height="10" class="routing-hub"/>
+            {% else %}<circle cx="{{ x }}" cy="{{ ys[forloop.index0] }}" r="4.5"/>{% endif %}
+          {% endfor %}
+        </svg>
+        {% if mode == 'peer' %}<strong>45 links</strong><span>Every pair in direct contact</span>
+        {% else %}<strong>9 links</strong><span>One lead routes handoffs</span>{% endif %}
+      </div>
+      {% endfor %}
+    </div>
+    <figcaption>Two ways to connect the same ten agents. Each line represents one possible two-way relationship. Actual message volume depends on the work.</figcaption>
+  </figure>
+  <p>With <em>n</em> agents, direct contact between every pair creates <em>n(n − 1)/2</em> possible links. At 101 agents that is 5,050 relationships. The dispatcher, ten leads and ninety workers in the migration example form a tree with 100 links. Leads can resolve routine questions locally and send shared contract decisions upstream. If every lead forwards every transcript, the dispatcher still has to read the whole company’s mail.</p>
+
+  <h3>What crosses the handoff</h3>
+  <p>A short, durable work order lets a fresh worker resume after a crash. Here is a filled example for one client.</p>
+  <dl>
+    <dt>Assignment</dt><dd><code>pagination/web-client</code> owns the web client on the recorded base commit and contract revision 3. Shared SDK changes go to the integrator.</dd>
+    <dt>Acceptance</dt><dd>On the frozen fixture, collect exactly the expected record IDs, in order, across empty, single-page, and multipage results. A repeated continuation token must terminate with the agreed error.</dd>
+    <dt>Return</dt><dd>Attach the patch revision, fixture revision, test command and result, plus any failing input. Record an unresolved compatibility question even when the tests pass.</dd>
+    <dt>Decision</dt><dd>The integrator reruns the command on the proposed merge. A change to the token contract reopens dependent tickets. A green result against an obsolete contract needs a fresh check.</dd>
+  </dl>
+  <p><strong>Recover a lost worker.</strong> Claim each work order with an expiring lease and an attempt number. Save checkpoints outside the worker. After expiry, a replacement can reuse the last artifact and rerun its checks. Accept a result only from the current attempt. Key each merge request to the task and expected revision so a delayed retry cannot publish a second change. Repeated failures with the same input go back to the lead with the reproducing fixture.</p>
+</section>

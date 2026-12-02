@@ -12,6 +12,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,500;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="{{ '/assets/css/style.css' | relative_url }}">
+  {% if page.swarm_guide %}<link rel="stylesheet" href="{{ '/assets/css/agent-swarms.css' | relative_url }}">{% endif %}
   {% if page.model_guide %}<link rel="stylesheet" href="{{ '/assets/css/open-models.css' | relative_url }}">{% endif %}
   {% if page.cyber_guide %}
   <link rel="stylesheet" href="{{ '/assets/css/cyber-risk.css' | relative_url }}">
@@ -35,7 +36,7 @@
           <a href="{{ '/open-models/' | relative_url }}" {% if page.url == '/open-models/' %}class="active" aria-current="page"{% endif %}>Open models</a>
           <a href="{{ '/roadmap/' | relative_url }}" {% if page.url contains '/roadmap' %}class="active" aria-current="page"{% endif %}>Roadmap</a>
           <a href="{{ '/library/' | relative_url }}" {% if page.url contains '/library' or page.layout == 'paper' %}class="active" aria-current="page"{% endif %}>Research map</a>
-          <a href="{{ '/writing/' | relative_url }}" {% if page.url contains '/writing' or page.layout == 'post' %}class="active" aria-current="page"{% endif %}>Briefings</a>
+          <a href="{{ '/writing/' | relative_url }}" {% if page.url contains '/writing' or page.layout == 'post' %}class="active" aria-current="page"{% elsif page.url == '/agent-swarms/' %}class="active" aria-current="location"{% endif %}>Briefings</a>
           <a href="{{ '/about/' | relative_url }}" {% if page.url contains '/about' %}class="active" aria-current="page"{% endif %}>Method</a>
         </nav>
 
@@ -58,6 +59,7 @@
         </div>
         <div class="footer-links">
           <span class="footer-label mono">Explore</span>
+          <a href="{{ '/agent-swarms/' | relative_url }}">Agent swarm guide</a>
           <a href="{{ '/open-models/' | relative_url }}">Open-model guide</a>
           <a href="{{ '/roadmap/' | relative_url }}">Roadmap to ASI</a>
           <a href="{{ '/library/' | relative_url }}">Research map</a>

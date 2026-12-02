@@ -1,0 +1,52 @@
+<section class="guide-chapter" id="cloud" aria-labelledby="swarm-cloud-title">
+  <p class="chapter-kicker">Cloud deployment</p>
+  <h2 id="swarm-cloud-title">Rent capacity where the queue builds up</h2>
+  <p>Suppose a developer asks for help with a release while 100 background jobs are checking examples against a new API. The release should still get an answer promptly. Give the two workloads separate queues, reserve model capacity for the live session, and let the examples wait. A hundred jobs can make progress over an afternoon with a handful of workers.</p>
+
+  <h3>A concrete hosted stack</h3>
+  <p>On AWS, put the interactive and batch queues in SQS. Run a small, warm ECS service for interactive work and a second ECS service for batch. Keep the job ledger in a durable database such as DynamoDB. Put large inputs, patches and test results in S3. The queue carries a job ID and an input version so a retry can find exactly the material the first worker saw. Both services call a gateway that meters access to a managed model endpoint such as Bedrock.</p>
+  <ol>
+    <li><strong>Submit.</strong> Record the job, its priority, deadline, spending limit, input reference and acceptance test. Have a dispatcher enqueue pending records and reconcile unsent ones after a restart. Repeated submissions with the same job key resolve to the same record.</li>
+    <li><strong>Execute.</strong> A worker claims the job with an expiring lease and works in its own temporary directory or container. Scope tool credentials to that job. Keep provider credentials at the gateway. Store intermediate results that cost enough to justify resuming them.</li>
+    <li><strong>Commit.</strong> Write the artifact under a unique attempt ID. Use a conditional update on the job version and lease token to accept one result, then acknowledge the message. A later delivery can read the completed record and exit. Give each external action its own idempotency key or send it to a human when the destination cannot safely deduplicate it. <a href="https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/standard-queues-at-least-once-delivery.html">SQS delivery guarantees</a>.</li>
+    <li><strong>Recover.</strong> Extend the message visibility timeout and job lease while the worker is healthy. Retry transient failures with jitter and a deadline. Route exhausted jobs to a dead-letter queue with their last checkpoint and error. Test by terminating a worker after artifact upload and before acknowledgement. The ledger should still accept only one outcome. <a href="https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-visibility-timeout.html">SQS visibility and failure handling</a>.</li>
+  </ol>
+
+  <h3>Find the limiting resource</h3>
+  <p>Scale batch workers on queued jobs per available worker. Watch the age of the oldest job alongside that number. If the oldest job is getting older while workers wait on the provider, adding workers just adds callers. Set a gateway limit for each model and region, charge retries to the same budget, and let low-priority work remain queued when capacity runs short. <a href="https://docs.aws.amazon.com/AmazonECS/latest/developerguide/service-auto-scaling.html">ECS queue-based scaling</a> and <a href="https://docs.aws.amazon.com/bedrock/latest/userguide/quotas.html">Bedrock model quotas</a>.</p>
+  <p>For example, if the background lane has 12,000 quota tokens per minute after the interactive reservation and a complete job consumes 2,000 on average, the token budget supports about six jobs per minute under steady load. Those are illustrative inputs. Use the provider’s quota accounting for the chosen model, then check tool limits, completion latency and reviewer capacity.</p>
+  <p><strong>Hybrid routing.</strong> Keep the same job record and acceptance test for local and hosted workers. Mark which fixtures and artifacts are cleared for hosted processing at submission. Burst those jobs to the cloud when local queue age exceeds the job’s latency budget. Jobs tied to local data stay on the local queue and surface a delay to their owner.</p>
+  <p><strong>Compare the two bills.</strong> For cloud work, add model calls, worker time, storage, retries and human review, then divide by accepted results. For local work, meter wall power through idle and busy periods, multiply kWh by the electricity rate, and add the allocated hardware cost, upkeep, and review time. Use the same jobs, acceptance rules and latency target. If you already own the nodes, report both incremental cash cost and cost including hardware so the purchase decision and the routing decision each have a meaningful figure.</p>
+</section>
+
+<section class="guide-chapter" id="local" aria-labelledby="swarm-local-title">
+  <p class="chapter-kicker">Local deployment</p>
+  <h2 id="swarm-local-title">A control node and four DGX Sparks</h2>
+  <p>Start with four independently served model endpoints. Give the developer one responsive endpoint, give background jobs two replicas, and use the fourth to check disputed results or test a replacement model. Agent roles live in the queue and can share endpoints. This lets one developer keep a hundred jobs on the books while admitting only as much inference as the hardware can sustain.</p>
+
+  <figure class="spark-map">
+    <div class="spark-controller"><strong>Control node</strong><span>Job ledger, scheduler, model gateway and artifact index</span></div>
+    <div class="spark-management">Management LAN · dispatch, API calls and results</div>
+    <ol class="spark-nodes" aria-label="Proposed placement across the four compute nodes">
+      <li><small>Node A</small><strong>Interactive</strong><span>Developer sessions and urgent fixes</span></li>
+      <li><small>Node B</small><strong>Batch replica</strong><span>Queued work on independent inputs</span></li>
+      <li><small>Node C</small><strong>Batch replica</strong><span>Same model and recipe as B</span></li>
+      <li><small>Node D</small><strong>Evaluation</strong><span>Second opinions and model trials</span></li>
+    </ol>
+    <div class="spark-switch"><strong>ConnectX-7 switch fabric</strong><span>One switched QSFP connection per compute node for distributed GPU traffic</span></div>
+    <figcaption>Proposed placement. Independent replicas handle separate requests. When one model spans devices, its participating nodes exchange data across the lower network.</figcaption>
+  </figure>
+
+  <h3>What the reference hardware establishes</h3>
+  <p>A 24 November 2026 inventory of the reference installation found two NVIDIA DGX Sparks and two Acer Veriton GN100s. All four had a GB10 GPU and about 121 GiB of Linux-visible unified memory per node. Each had local NVMe storage. Free space varied, and the inventory found no shared filesystem. The controller was an x86 laptop. Stage an ARM64, GB10-compatible image and the required model files on each participating node. Leave memory headroom for the OS, runtime and the attention cache that grows with active sequences.</p>
+  <p>Two pairwise link samples were about 185 Gbit/s each. Both measure the interconnect between a pair of devices. Four-node collective bandwidth and model-serving throughput still require their own tests. A Spark can expose two Linux interfaces for one physical QSFP port, so adding their advertised rates can double-count the link. <a href="https://docs.nvidia.com/dgx/dgx-spark/spark-clustering.html">NVIDIA’s ConnectX-7 topology guide</a>.</p>
+
+  <h3>Bring the cluster up in stages</h3>
+  <ol>
+    <li><strong>Verify the two networks.</strong> Check all four nodes in NVIDIA Sync’s switched topology. From the controller, confirm management access, current GPU use and free disk. From the nodes, confirm the routes to fabric peers traverse ConnectX-7. For sharding, run the four-node NCCL collective test and record the message sizes and bandwidth. <a href="https://docs.nvidia.com/sync/latest/cluster-network-inspection.html">NVIDIA Sync network inspection</a> and <a href="https://build.nvidia.com/spark/nccl">NVIDIA’s NCCL test playbook</a>.</li>
+    <li><strong>Prove one endpoint.</strong> For the first replica, NVIDIA lists Qwen3.8 27B in NVFP4 for a 128 GB Spark. Start with that single-device vLLM recipe and pin the model revision, quantization, context limit and ARM64 image digest. Have the gateway check the health endpoint and discover the served model ID before admitting work. On each hardware variant, check one completion, one structured tool call and one long input drawn from a real job. Repeat the validated recipe on B and C so the scheduler can route to the less busy replica. <a href="https://build.nvidia.com/spark/vllm/advanced">Single-device serving and tool-call validation</a>.</li>
+    <li><strong>Install the dispatcher on the controller.</strong> For one developer, one service can own a local SQLite job ledger, two priority queues and expiring leases. Keep versioned artifacts on durable storage, back up both ledger and artifacts, and run the controller on an always-awake host for overnight work. Let a restricted worker call tools on a disposable checkout. Keep the model endpoint private to the controller and approved workers.</li>
+    <li><strong>Set the admission limit from a replay.</strong> Start with one live model call per endpoint. Replay the same short, long and tool-heavy jobs while increasing simultaneous requests one step at a time. Record accepted jobs per hour, peak memory, queue wait and p95 time to first token for the live lane. Use the last setting that meets the developer’s latency target without memory failures. Stop a batch worker mid-job and restart the controller to verify that unfinished work returns and accepted work stays complete.</li>
+  </ol>
+  <p><strong>When one model needs more memory.</strong> Trial a supported two-node sharded recipe on B and C, keeping A available to the developer. Each device holds part of the model and spends time exchanging data with its partner. Replay the same tasks against the two independent replicas and the sharded service. Keep the pair together only if the larger model delivers enough additional accepted results, or enables a task the replicas cannot complete, to justify losing a second worker endpoint. Check compatibility on the mixed hardware before adopting the recipe. <a href="https://build.nvidia.com/spark/vllm-cluster">NVIDIA’s multi-Spark serving guide</a>.</p>
+</section>

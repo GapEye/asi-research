@@ -1,0 +1,49 @@
+<section id="developer" class="guide-chapter" aria-labelledby="developer-heading">
+  <p class="chapter-kicker">Solo development</p>
+  <h2 id="developer-heading">One developer, two queues</h2>
+  <p>Keep one question open in the foreground. Give background workers jobs that end in an artifact you can inspect later. A useful test is to close the chat window. If the worker still has the inputs, permissions and definition of done it needs, the job can run while you do something else.</p>
+
+  <h3>A release day with four agents</h3>
+  <p>Suppose an app imports customer records from a CSV file. A customer reports that a blank optional field causes the entire import to fail. Here is how one maintainer could use four agents without conducting four conversations.</p>
+  <ol>
+    <li><strong>Reproduce the problem together.</strong> In the foreground, work with one agent on a synthetic two-row file that fails on the current release. Decide what a blank field means and whether the importer should accept the second row. Write that decision on the issue. A worker cannot infer the product contract from a stack trace.</li>
+    <li><strong>Dispatch three independent jobs.</strong> One worker writes the parser fix on its own branch. A second writes regression fixtures against the agreed behavior, including an invalid required field. A third checks the user guide and drafts an example. Give each worker the issue, base commit, allowed paths and one deliverable. Keep a review slot free on your calendar while those jobs run.</li>
+    <li><strong>Join once.</strong> Have the foreground agent assemble the patches on an integration branch. Run the new regression case against the old revision to see it fail, then run it against the combined change. Inspect the sample import and the diff yourself. If the fixtures and patch disagree, settle the intended behavior before assigning a revision.</li>
+    <li><strong>Leave bounded work overnight.</strong> After merge, enqueue compatibility checks for each supported input format against that exact commit. A worker records the fixture, revision and result, and stops at its time limit. One morning digest lists regressions, unfinished jobs and links to their evidence. Page the maintainer only for a condition they agreed to handle overnight.</li>
+  </ol>
+
+  <h3>Set the queue limit from your review time</h3>
+  <p>With an hour available for review and twelve minutes per proposal, you can inspect five proposals that day. If four already await review, admit one more review-producing job. Park the others. A repeated failure gets one report with the attempted fix and a failing input. A missing product decision comes back as one question with the alternatives and their consequences.</p>
+  <p>Stripe describes unattended coding jobs that run in isolated development environments, prepare changes for human review and get at most two rounds of continuous integration. That is a precedent for putting a boundary around an unattended run. To evaluate your own setup, compare similar issues and count minutes spent specifying, reviewing and correcting them as well as implementation time. <a href="https://stripe.dev/blog/minions-stripes-one-shot-end-to-end-coding-agents">Stripe’s account of unattended coding</a>.</p>
+</section>
+
+<section id="company" class="guide-chapter" aria-labelledby="company-heading">
+  <p class="chapter-kicker">Company operations</p>
+  <h2 id="company-heading">What a company of agents can carry across teams</h2>
+  <p>A support ticket can become a tested fix, a documentation correction and a customer reply. In a small company, one person often has to reconstruct the context for each of those steps. A shared case record lets several workers prepare those outputs in parallel. Once the founder prioritizes a fix, engineering, documentation and support can all work from that decision.</p>
+
+  <h3>Follow one customer case</h3>
+  <p>Take the failed CSV import. A support worker groups the report with similar tickets and strips customer identifiers from the engineering example. Engineering receives the reproduction and the count of affected accounts. A documentation worker checks what the help center promised for blank fields. In parallel, an account worker retrieves the relevant service terms for the support lead. Each attaches its source and records what remains uncertain.</p>
+  <p>The support lead can approve an interim reply while the fix is in review. A request for a credit goes to the person with spending authority. The release owner records the deployed version before support tells customers the fix is live. If the affected account or release version is uncertain, the case stays open with a named owner. Persist an action ID before sending a reply and use it as the delivery service’s idempotency key. If the service cannot deduplicate sends and the acknowledgement is lost, check the delivery record before anyone retries.</p>
+
+  <h3>Give each function a decision owner</h3>
+  <dl>
+    <dt><strong>Sales and account management</strong></dt>
+    <dd>Workers assemble a renewal brief from the signed agreement, usage and open issues. The account owner resolves conflicting terms and approves pricing and the offer sent to the customer.</dd>
+    <dt><strong>Finance and purchasing</strong></dt>
+    <dd>Workers match an invoice to a purchase order and delivery record, then prepare an exception list. A finance owner verifies changed payment details through an established channel and authorizes payment in the finance system.</dd>
+    <dt><strong>Product and operations</strong></dt>
+    <dd>Workers group recurring friction by customer impact and prepare alternative fixes. A product owner picks the priority. An operations owner can suspend the queue, see every affected case and return it to a person.</dd>
+  </dl>
+  <p>Give each worker access only to the records and actions its task requires. A customer attachment can supply evidence for a case. Authority to change pricing, issue money or release software comes from the company’s systems and named owners. If a mistaken policy enters the shared record, several departments can repeat it. Record the policy version on each affected case so an owner can find and correct the whole batch.</p>
+
+  <h3>A founder’s operating week</h3>
+  <p>At the start of a week, pick a business outcome, its owner, and a budget. For a renewal due Friday, the account team needs a decision on an unresolved defect by Wednesday. Support can establish its impact while engineering tests the fix and finance checks the contract. Record those dependencies against the same renewal. If the fix slips, the account owner sees which offer now needs to change.</p>
+  <p>Reserve a daily decision window for exceptions with a deadline, a named owner, the supporting evidence, and the consequence of waiting. Give each queue a cap on unfinished cases. At the end of the week, reconcile promised work against what customers actually received. A growing list of prepared offers alongside a flat renewal rate is a reason to examine pricing decisions or customer demand before adding more sales workers.</p>
+
+  <h3>Pilot one queue before funding another</h3>
+  <p>Start with a narrow class of cases that already has a human owner and a measurable outcome. Replay past cases, keeping their final resolutions hidden from workers. Include an ambiguous request, a duplicate and an exception to the usual policy. Next, generate drafts alongside the live team and compare them with the outcome each customer actually received. Follow a sample of apparently successful cases through the normal reopening window to catch plausible but incomplete replies.</p>
+  <p>Before the live pilot, agree on acceptable error and reopening rates, the required approval for each outward action and who can pause dispatch. Try a single reversible action, such as applying an internal category label. Return cases to manual handling if quality drops or the oldest exception exceeds the team’s promised response time.</p>
+  <p>Price the outcome across the whole queue. In an illustrative batch, $30 of model and infrastructure charges plus three hours of review and rework at $50 per hour comes to $180. If 40 cases remain correctly resolved after the review window, the cost is <strong>$4.50 per lasting resolution</strong>. Include failed attempts and the cost of finishing escalations. Compare with a human-run batch of similar difficulty, alongside response time and quality.</p>
+  <p>There is field evidence for assistance inside a company. A study of 5,172 human support workers found an average 15% increase in issues resolved per hour after access to an AI assistant, with larger gains among less experienced staff. The measured unit was a person using assistance. Fully delegated queues need their own outcome measurements. <a href="https://doi.org/10.1093/qje/qjae044">Brynjolfsson, Li and Raymond, <cite>Generative AI at Work</cite></a>.</p>
+</section>

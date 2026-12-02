@@ -1,0 +1,29 @@
+<section class="guide-chapter" id="experiment" aria-labelledby="experiment-title">
+  <p class="chapter-kicker">Interactive study</p>
+  <h2 id="experiment-title">When does the reviewer become the bottleneck?</h2>
+  <p>Give 100 independent tickets to equally fast workers. Each ticket takes six minutes to draft. One reviewer starts as soon as the first draft arrives and reviews in arrival order. How much sooner does the last ticket clear if you increase the number of workers?</p>
+  <figure class="queue-lab" aria-labelledby="queue-title">
+    <div class="queue-head"><h3 id="queue-title">Time to clear 100 tickets</h3><span>Minutes</span></div>
+    <fieldset id="review-speed" hidden>
+      <legend>Review time per ticket</legend>
+      <div class="queue-choices">
+        <label><input type="radio" name="review-seconds" value="15"><span>15 seconds</span></label>
+        <label><input type="radio" name="review-seconds" value="60" checked><span>1 minute</span></label>
+        <label><input type="radio" name="review-seconds" value="180"><span>3 minutes</span></label>
+      </div>
+    </fieldset>
+    <div class="queue-legend" aria-hidden="true"><span><i></i>Until final draft</span><span><i></i>Remaining review</span></div>
+    <div class="queue-rows">
+      <div class="queue-row" data-workers="4"><span>4 workers</span><div class="queue-track" aria-hidden="true"><i style="width:97.4026%"></i><b style="width:2.5974%"></b></div><strong>154 min</strong></div>
+      <div class="queue-row" data-workers="10"><span>10 workers</span><div class="queue-track" aria-hidden="true"><i style="width:38.961%"></i><b style="width:29.8701%"></b></div><strong>106 min</strong></div>
+      <div class="queue-row" data-workers="100"><span>100 workers</span><div class="queue-track" aria-hidden="true"><i style="width:3.8961%"></i><b style="width:64.9351%"></b></div><strong>106 min</strong></div>
+    </div>
+    <p class="queue-reading" aria-live="polite" aria-atomic="true">At one minute per review, 10 and 100 workers both finish in 106 minutes. The hundred-worker pool produces its last draft at minute 6. The ten-worker pool produces its last draft at minute 60. Both keep the reviewer busy from minute 6 onward.</p>
+    <figcaption>Illustrative scheduling model. All rows begin at minute zero and share a time scale within each setting. Drafting and review overlap. The striped segment shows the review time still outstanding when drafting finishes.</figcaption>
+  </figure>
+  <details class="queue-method">
+    <summary>Assumptions and calculation</summary>
+    <p>The worker count here is the number of simultaneous drafting slots. The reviewer is extra. All tickets are ready at the start, with no failures, shared-file conflicts, dispatch delay, or inference contention. For ticket <em>i</em>, counting from 1, the draft arrives at minute <code>6 × ceil(i / workers)</code>. Its review finishes one review interval after the later of its arrival and the previous review’s finish. Repeat for all 100 tickets.</p>
+    <p>This model isolates review capacity. For a deployment estimate, substitute actual arrival, processing, rejection, and review times from your queue. A second review lane helps only if a qualified reviewer is available and the two reviewers can decide cases independently.</p>
+  </details>
+</section>

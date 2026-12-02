@@ -1,32 +1,14 @@
 ---
 layout: default
 title: ASI Research
-description: Compare open-weight models including Amazon Ergo by provider speed and benchmark results, and explore research on AI-assisted mathematics and self-improvement.
-model_guide: true
+description: A field guide to running 4, 10, or 100+ agents for software development and company operations, on cloud infrastructure or a four-Spark cluster.
+swarm_guide: true
 ---
-{% assign guide = site.data.open_models %}
-{% assign featured_model = guide.models | where: 'id', 'kimi' | first %}
-{% assign featured_benchmark = guide.benchmarks | first %}
-<section class="model-feature" aria-labelledby="model-feature-title">
-  <div class="wrap">
-    <div class="model-dateline"><span>ASI Research / Model guide</span><time datetime="{{ guide.date }}">{{ guide.date | date: '%-d %B %Y' }}</time></div>
-    <div class="model-feature-intro">
-      <h1 id="model-feature-title">How fast are <em>open models?</em></h1>
-      <div>
-        {% assign kimi_rates = featured_model.speeds | map: 'value' | sort %}
-        <p>Kimi K3.1 Pro delivered {{ kimi_rates | first }} to {{ kimi_rates | last }} output tokens per second across the providers shown. Compare it with Amazon Ergo and other open-weight models on coding and automation tasks.</p>
-        <div class="model-guide-links">
-          <a class="button model-primary" href="{{ '/open-models/' | relative_url }}">Explore the open-model guide</a>
-          <a class="model-text-link" href="{{ '/cyber-risk/' | relative_url }}">Open weights and cyber defense →</a>
-        </div>
-      </div>
-    </div>
-    <div class="model-chart-grid">
-      {% include model-chart.html model=featured_model %}
-      {% include model-chart.html benchmark=featured_benchmark %}
-    </div>
-  </div>
-</section>
+{% include swarm-cover.html %}
+
+<nav class="swarm-more" aria-label="More field guides">
+  <div class="wrap"><span>More field guides</span><a href="{{ '/open-models/' | relative_url }}">Compare open models</a><a href="{{ '/cyber-risk/' | relative_url }}">Open weights and cyber defense</a></div>
+</nav>
 
 <section class="issue-cover">
   <div class="wrap">

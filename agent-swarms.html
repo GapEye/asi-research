@@ -1,0 +1,50 @@
+---
+layout: default
+title: Agent swarms — a field guide
+description: A research-backed guide to coordinating 4, 10, and 100+ agents, running active and background work, and deploying a company of agents in the cloud or on four networked DGX Sparks.
+permalink: /agent-swarms/
+swarm_guide: true
+---
+<article class="swarm-guide">
+  <header class="swarm-guide-head">
+    <div class="wrap">
+      <div class="swarm-mast"><a href="{{ '/writing/#field-guides' | relative_url }}">ASI Research <b>/</b> Field guides</a><time datetime="2026-12-02">02 December 2026</time></div>
+      <div class="swarm-title-grid">
+        <h1>Coordinating an <em>agent swarm</em></h1>
+        <p>An agent swarm is a group of workers with separate working contexts, tools, and a way to exchange results. The first design decision is what each worker can finish and how someone else will know it worked.</p>
+      </div>
+      <nav class="swarm-jumps" aria-label="Jump to a playbook"><span>Start with</span><a href="#developer">One developer</a><a href="#company">Company operations</a><a href="#local">Four DGX Sparks</a></nav>
+    </div>
+  </header>
+  <div class="wrap swarm-reading">
+    <nav class="swarm-contents" aria-label="Guide contents">
+      <p>In this guide</p>
+      <a href="#evidence">What the studies found</a>
+      <a href="#coordination">Teams of 4, 10 and 100+</a>
+      <a href="#experiment">The review bottleneck</a>
+      <a href="#developer">One developer, two queues</a>
+      <a href="#company">Running a company</a>
+      <a href="#cloud">Cloud deployment</a>
+      <a href="#local">Four-Spark deployment</a>
+      <a href="#evaluation">Measuring your own swarm</a>
+    </nav>
+    <div class="swarm-chapters">
+      {% include swarm-study.html %}
+      {% include swarm-experiment.html %}
+      {% include swarm-practice.html %}
+      {% include swarm-infrastructure.html %}
+      <section class="guide-chapter" id="evaluation" aria-labelledby="evaluation-title">
+        <p class="chapter-kicker">Evaluation protocol</p>
+        <h2 id="evaluation-title">Find the smallest team that earns its keep</h2>
+        <p>Take a recent week of real work. Put independent items in one group and changes that share a decision or file in another. Include failures and awkward exceptions. For each item, save the original input and the evidence a reviewer needs to call it done. Hold the final answer back.</p>
+        <ol>
+          <li><strong>Establish two baselines.</strong> Record how the existing human workflow performed. Run one well-equipped agent on the same frozen inputs. Give it the tools and tests that the team will use. Otherwise the comparison measures a change in tooling as well as a change in team size.</li>
+          <li><strong>Change one variable per comparison.</strong> Try the four-agent plan on the same cases with a fixed total model budget, then try ten. Shuffle run order, pin model versions and repeat enough cases to see run-to-run variation. If you later raise the budget, report that as a separate comparison. For 100+, pilot a single group before filling the queue.</li>
+          <li><strong>Score the delivered artifact.</strong> Hide the producing team size from the reviewer where practical. Record accepted items per hour, time from intake to acceptance, cost per accepted item, human review minutes, later defects, and work discarded. Report counts beside rates and break out the independent and coupled jobs. Keep the logs for the slowest and most expensive cases.</li>
+          <li><strong>Make the operating decision.</strong> Pick the smallest configuration that meets the agreed quality and latency targets at sustainable cost. If drafts arrive sooner but accepted results do not, examine the oldest waiting item. Its missing decision, test, or reviewer tells you where to spend the next hour.</li>
+        </ol>
+      </section>
+    </div>
+  </div>
+</article>
+<script src="{{ '/assets/js/agent-swarms.js' | relative_url }}" defer></script>
